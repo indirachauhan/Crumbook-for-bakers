@@ -98,22 +98,26 @@ Crumbook/Crumbook/
 
 ### Customer web (prototype)
 
-| Req | Screen |
-| --- | --- |
-| C-01 | Bakery shop page, with Instagram, Facebook and YouTube buttons |
-| C-02, C-03, C-04, C-16, C-20 | Request form (options, photos with notes, availability calendar, pickup/delivery, servings guide) |
-| C-05 | Verify by code |
-| C-06, C-10 | Order page (timeline, money, add to calendar) |
-| C-07, B-30 | Review quote and terms, typed signature, pay deposit |
-| C-08 | Approve design with pinned comments |
-| C-09, C-17 | Pay balance with optional tip |
-| C-11 | Request changes |
-| C-19 | Receipts |
-| B-15, B-39 | Text from the baker's phone with the order link (baker-started orders) |
-| New (spec pending) | Crumbook home: returning customers sign in with an email code to find all their orders |
-| New (spec pending) | My orders landing page: your bakeries (New Order), needs your action, upcoming, past orders |
-| New (spec pending) | My account: see name, email and phone, edit them, email preferences, sign out, delete account; account button (initials) on every signed-in page |
+`CustomerWebPrototype/index.html` mirrors the Crumbook-web app (Vite + React on Firebase Hosting, sharing the iOS app's Supabase project). Every web page has the same top bar: Crumbook or "‹ My orders" on the left, and My orders plus the customer's initials (opens My account) on the right.
 
+| Requirement | Screen |
+| --- | --- |
+| C-01, B-01 | Bakery shop page: Recent work, "What I make" expands in place, Good to know |
+| C-02–04, C-16, C-20 | Request form |
+| C-05 | Verify by code, Request sent, Sign in to see your order (order link while signed out) |
+| C-07, B-30 | Review quote: tick each term, type name to sign |
+| C-26, C-07 | Pay deposit to the baker directly (Zelle, Venmo, Cash App, PayPal, cash), "I've sent $X", then waiting for the baker to confirm |
+| C-11, C-12 | Request changes / edit request, update contact; cancel a request before booking |
+| C-06, C-10 | Order page |
+| C-08 | Approve design with pinned comments |
+| C-09, C-17 | Pay balance and tip |
+| C-19 | Receipts, Print or save PDF, All receipts |
+| C-21 | Crumbook home and sign in |
+| C-13, C-22 | My orders landing page |
+| C-23 | My account |
+| C-24 | Edit my details, Confirm new email |
+| C-25 | Delete account |
+| B-15, B-39 | Text from the baker's phone with the order link |
 ## What's sample-only (wire up next)
 
 - **Data:** `BakeryStore` keeps everything in memory. Replace its methods with Supabase queries and Realtime subscriptions.

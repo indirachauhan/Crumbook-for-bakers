@@ -126,6 +126,29 @@
   .tline:last-child{border-bottom:0}
   .tline div{flex:1}
   .danger,.btn.ghost.danger{color:var(--danger)}
+  /* Matches Crumbook-web: top bar, footer, payment methods, banners */
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 0;min-height:46px;background:var(--bg)}
+  .topbar .brand{font-weight:700;font-size:16px;color:var(--accent);background:none;border:0;font-family:inherit;cursor:pointer;padding:0}
+  .topbar .back{background:none;border:0;font:inherit;font-size:15px;color:var(--accent);cursor:pointer;padding:8px 0}
+  .topbar nav{display:flex;align-items:center;gap:12px}
+  .topbar .nav-link{background:none;border:0;font:inherit;font-size:14.5px;color:var(--accent);font-weight:600;cursor:pointer;padding:6px 0}
+  .topbar.hidden{display:none}
+  .site-footer{font-size:11.5px;color:var(--muted);text-align:center;margin-top:22px}
+  .site-footer a{color:var(--muted)}
+  .warning-box{background:rgba(183,121,31,.10);color:#7a4f12;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45}
+  .banner{background:rgba(46,125,91,.10);color:#1f5a40;border-radius:12px;padding:11px 13px;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .method{display:flex;align-items:center;gap:10px;padding:11px 12px;border:.5px solid var(--line);border-radius:11px;background:#fff;margin-bottom:8px;cursor:pointer}
+  .method.sel{border-color:var(--accent);background:var(--accent-soft)}
+  .method input{accent-color:var(--accent);width:17px;height:17px}
+  .method .copy{margin-left:auto;color:var(--accent);font-size:13px;font-weight:600}
+  .next{color:var(--accent);font-weight:600}
+  .menu-card summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer}
+  .menu-card summary::-webkit-details-marker{display:none}
+  .menu-card summary .chev{margin-left:auto;color:#C4C4C7;font-size:18px;transition:transform .15s}
+  .menu-card[open] summary .chev{transform:rotate(90deg)}
+  .menu-card .product{cursor:pointer}
+  .lnk{background:none;border:0;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline}
+  .center{text-align:center}
   @media (max-width:760px){.rail{display:none}.stage{padding:0}.phone{border:0;border-radius:0;width:100%;box-shadow:none}.mobile-nav{display:block!important}}
   .mobile-nav{display:none;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}
 </style>
@@ -134,30 +157,36 @@
 
 <nav class="rail" aria-label="Prototype screens">
   <h1>Crumbook customer web</h1>
-  <p>Clickable prototype of every customer task in the MVP. Customers open these pages from the baker's link — no app install. Buttons inside each screen move through the flow.</p>
+  <p>Clickable prototype matching the Crumbook-web app (crumbook.app). Customers open these pages from the baker's link — no app install. Buttons inside each screen move through the flow.</p>
   <h2>Signed in</h2>
-  <button data-go="home">Crumbook home and sign in <span class="req">New</span></button>
+  <button data-go="home">Crumbook home and sign in <span class="req">C-21</span></button>
   <button data-go="code">Sign-in code <span class="req">C-05</span></button>
-  <button data-go="myorders">My orders (landing page) <span class="req">New</span></button>
-  <button data-go="account">My account: name, email, phone <span class="req">New</span></button>
-  <button data-go="editme">Edit my details <span class="req">New</span></button>
+  <button data-go="myorders">My orders (landing page) <span class="req">C-22</span></button>
+  <button data-go="account">My account <span class="req">C-23</span></button>
+  <button data-go="editme">Edit my details <span class="req">C-24</span></button>
+  <button data-go="emailcode">Confirm new email <span class="req">C-24</span></button>
+  <button data-go="deleteme">Delete account <span class="req">C-25</span></button>
+  <button data-go="allreceipts">All receipts <span class="req">C-19</span></button>
   <h2>Path 1 · Customer starts</h2>
   <button data-go="shop">Bakery shop page <span class="req">C-01, B-01</span></button>
   <button data-go="request">Request form <span class="req">C-02–04, C-16, C-20</span></button>
   <button data-go="verify">Verify by code <span class="req">C-05</span></button>
-  <button data-go="sent">Request sent</button>
+  <button data-go="sent">Request sent <span class="req">C-05</span></button>
   <h2>Path 2 · Baker starts</h2>
   <button data-go="text">Text from baker's phone <span class="req">B-15, B-39</span></button>
+  <button data-go="signin">Sign in to see your order <span class="req">C-05</span></button>
   <h2>Booking and payment</h2>
-  <button data-go="quote">Review quote and terms <span class="req">C-07, B-30</span></button>
+  <button data-go="quote">Review quote and sign terms <span class="req">C-07, B-30</span></button>
   <button data-go="changes">Request changes <span class="req">C-11</span></button>
   <button data-go="pay">Pay deposit <span class="req">C-07</span></button>
+  <button data-go="reported">Waiting for baker to confirm <span class="req">C-07</span></button>
   <h2>After booking</h2>
   <button data-go="order">Order page <span class="req">C-06, C-10</span></button>
   <button data-go="design">Approve design <span class="req">C-08</span></button>
   <button data-go="chat">Messages <span class="req">B-12</span></button>
   <button data-go="balance">Pay balance and tip <span class="req">C-09, C-17</span></button>
   <button data-go="receipts">Receipts <span class="req">C-19</span></button>
+  <button data-go="print">Print or save PDF <span class="req">C-19</span></button>
 </nav>
 
 <main class="stage">
@@ -166,12 +195,13 @@
       <select id="mnav" aria-label="Choose screen"></select>
     </div>
     <div class="browserbar"><span class="lock">🔒</span> <span id="url">crumbook.app/cake-flavors-by-indira</span></div>
+    <header class="topbar" id="topbar"></header>
 
 
-    <!-- SIGNED IN: Crumbook home / sign in -->
+
+    <!-- SIGNED IN: Crumbook home / sign in (C-21) -->
     <section class="screen" id="home" data-url="crumbook.app">
-      <div class="appbar"><span class="brand">Crumbook</span><span></span></div>
-      <div style="text-align:center;padding:26px 6px 8px">
+      <div style="text-align:center;padding:22px 6px 8px">
         <div class="avatar" style="margin:0 auto 14px;width:60px;height:60px;border-radius:16px;font-size:26px">🎂</div>
         <div class="title">Find your orders</div>
         <p class="sub">See every order you've placed with Crumbook bakers: quotes, designs, payments and pickups.</p>
@@ -189,58 +219,59 @@
       </div>
     </section>
 
+
     <!-- SIGNED IN: code -->
-    <section class="screen" id="code" data-url="crumbook.app/signin">
-      <div class="appbar"><button class="back" data-go="home">‹ Back</button><span></span></div>
-      <div style="text-align:center;padding:24px 10px 10px">
+    <section class="screen" id="code" data-url="crumbook.app">
+      <div style="text-align:center;padding:22px 10px 10px">
         <div class="avatar" style="margin:0 auto 14px;width:56px;height:56px;border-radius:16px">✓</div>
         <div class="title">Check your email</div>
-        <p class="sub">We sent a 6-digit code to dan.w@example.com.</p>
+        <p class="sub">We sent a 6-digit code to <b>dan.w@example.com</b>.</p>
       </div>
       <div class="card">
-        <input type="text" inputmode="numeric" value="7 3 0 5 4 2" aria-label="6-digit code" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
+        <input type="text" inputmode="numeric" value="730542" aria-label="6-digit code" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
         <label class="check" style="margin-top:6px"><input type="checkbox" checked> Keep me signed in on this device</label>
         <button class="btn primary" data-go="myorders">Sign in</button>
         <button class="btn ghost">Resend code</button>
       </div>
+      <p class="footer-note">Don't see it? Check spam, or <button class="lnk" data-go="home">use a different email</button>.</p>
     </section>
 
-    <!-- SIGNED IN: My orders (landing page) -->
+
+    <!-- SIGNED IN: My orders (C-22) -->
     <section class="screen" id="myorders" data-url="crumbook.app/me">
-      <div class="appbar"><span class="brand">Crumbook</span><button class="me-btn" data-go="account" aria-label="My account">DW</button></div>
       <div class="title">Hi, Dan</div>
       <p class="sub">2 orders need you.</p>
 
       <div class="sect">Your bakeries</div>
       <div class="olist">
-        <button class="orow" data-go="shop"><div class="avatar" style="width:40px;height:40px;font-size:14px">CF</div><div style="flex:1"><b style="font-size:15px">Cake Flavors by Indira</b><p class="sub">Prosper, TX · 3 orders</p></div><span style="color:var(--accent);font-size:14px;font-weight:600">New Order</span></button>
+        <button class="orow" data-go="shop"><div class="avatar" style="width:40px;height:40px;font-size:14px">CF</div><div style="flex:1"><b style="font-size:15px">Cake Flavors by Indira</b><p class="sub">Prosper, TX · 4 orders</p></div><span style="color:var(--accent);font-size:14px;font-weight:600">New Order</span></button>
       </div>
 
       <div class="sect">Needs your action</div>
       <div class="olist">
-        <button class="orow" data-go="quote"><div class="ph" style="background:linear-gradient(135deg,#efe7f6,#d9c8e9)">🍭</div><div style="flex:1"><b style="font-size:15px">Review your quote</b><p class="sub">3 dozen cake pops · Sat, Dec 12<br>Cake Flavors by Indira · expires in 2 days</p></div><span class="pill warning">Quote</span></button>
-        <button class="orow" data-go="design"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Approve your design</b><p class="sub">Order #1036 · Thu, Dec 10<br>Cake Flavors by Indira</p></div><span class="pill info">Design</span></button>
+        <button class="orow" data-go="quote"><div class="ph" style="background:linear-gradient(135deg,#efe7f6,#d9c8e9)">🍭</div><div style="flex:1"><b style="font-size:15px">3 dozen cake pops</b><p class="sub"><b style="color:var(--ink)">#1039</b> · Pickup Sat, Dec 12 · 10:00 AM</p><p class="sub next">Review your quote · expires in 2 days</p></div><span class="pill warning">Quote</span></button>
+        <button class="orow" data-go="design"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub"><b style="color:var(--ink)">#1036</b> · Delivery Thu, Dec 10 · 12:00 PM</p><p class="sub next">Approve your design</p></div><span class="pill info">Design</span></button>
       </div>
 
       <div class="sect">Upcoming</div>
       <div class="olist">
-        <button class="orow" data-go="order"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub">#1036 · Delivery Thu, Dec 10, 12:00 PM<br>$172.50 balance due before delivery</p></div><span class="chev">›</span></button>
-        <button class="orow" data-go="sent"><div class="ph" style="background:linear-gradient(135deg,#f7ece2,#ead4bf)">🧁</div><div style="flex:1"><b style="font-size:15px">2 dozen cupcakes</b><p class="sub">#1042 · Pickup Sat, Jan 9<br>Waiting for Indira's quote</p></div><span class="pill">Requested</span></button>
+        <button class="orow" data-go="sent"><div class="ph" style="background:linear-gradient(135deg,#f7ece2,#ead4bf)">🧁</div><div style="flex:1"><b style="font-size:15px">2 dozen cupcakes</b><p class="sub"><b style="color:var(--ink)">#1042</b> · Pickup Sat, Jan 9</p><p class="sub">Waiting for Cake Flavors by Indira's quote</p></div><span class="pill">Requested</span></button>
       </div>
 
       <div class="sect">Past orders</div>
       <div class="olist">
-        <button class="orow" data-go="receipts"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Birthday cake</b><p class="sub">#1021 · Picked up Oct 30 · $95.00</p></div><span class="pill success">Done</span></button>
+        <button class="orow" data-go="receipts"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Birthday cake</b><p class="sub"><b style="color:var(--ink)">#1021</b> · Pickup Fri, Oct 30 · 4:00 PM</p><p class="sub">Picked up Oct 30 · $95.00</p></div><span class="pill success">Done</span></button>
       </div>
-
+      <p class="footer-note">Each card: the order, its number and time, then what's next. The bakery name is added when you order from more than one bakery.</p>
     </section>
 
-    <!-- SIGNED IN: Account -->
+
+    <!-- SIGNED IN: My account (C-23) -->
     <section class="screen" id="account" data-url="crumbook.app/me/account">
-      <div class="appbar"><button class="back" data-go="myorders">‹ My orders</button><span></span></div>
-      <div style="display:flex;align-items:center;gap:14px;margin:6px 0 16px">
+      <div class="banner" role="status"><span>Your details are saved.</span><button class="lnk" style="text-decoration:none" aria-label="Dismiss">×</button></div>
+      <div style="display:flex;align-items:center;gap:14px;margin:2px 0 6px">
         <div class="me-btn" style="width:56px;height:56px;font-size:19px;cursor:default">DW</div>
-        <div><div class="title" style="margin:0">Dan Whitaker</div><p class="sub">Customer since Oct 2026 · 3 orders</p></div>
+        <div><div class="title" style="margin:0">Dan Whitaker</div><p class="sub">Customer since Oct 2026 · 4 orders</p></div>
       </div>
 
       <div class="sect" style="display:flex;justify-content:space-between;align-items:center">My details <button class="btn ghost" style="width:auto;padding:0;font-size:14px;text-transform:none;letter-spacing:0" data-go="editme">Edit</button></div>
@@ -254,80 +285,123 @@
       <div class="sect">Email from bakeries</div>
       <div class="olist">
         <div class="tline"><div><b style="font-weight:500">Order updates</b><p class="sub">Quotes, payments, reminders and pickup</p></div><span class="meta">Always on</span></div>
-        <div class="tline"><div><b style="font-weight:500">Cake Flavors by Indira news</b><p class="sub">Holiday menus and open dates</p></div><button class="switch on" aria-label="Announcements from Cake Flavors by Indira" aria-pressed="true"></button></div>
+        <div class="tline"><div><b style="font-weight:500">Cake Flavors by Indira news</b><p class="sub">Holiday menus and open dates</p></div><button class="switch on" role="switch" aria-checked="true" aria-label="News from Cake Flavors by Indira"></button></div>
       </div>
 
       <div class="olist">
-        <button class="orow" data-go="receipts"><div style="flex:1;font-size:15px">Receipts</div><span class="chev">›</span></button>
+        <button class="orow" data-go="allreceipts"><div style="flex:1;font-size:15px">Receipts</div><span class="chev">›</span></button>
         <button class="orow" data-go="home"><div style="flex:1;font-size:15px;color:var(--accent);font-weight:600">Sign out</div></button>
       </div>
-      <button class="btn ghost danger" style="font-size:14px">Delete my account</button>
+      <button class="btn ghost danger" style="font-size:14px" data-go="deleteme">Delete my account</button>
       <p class="footer-note">Deleting removes your sign-in and contact details. Bakers keep the order records they need for taxes.</p>
     </section>
 
-    <!-- SIGNED IN: Edit details -->
+
+    <!-- SIGNED IN: Edit details (C-24) -->
     <section class="screen" id="editme" data-url="crumbook.app/me/account/edit">
-      <div class="appbar"><button class="back" data-go="account">Cancel</button><b>Edit my details</b><button class="back" data-go="account" style="font-weight:600">Save</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><button class="lnk" style="text-decoration:none" data-go="account">Cancel</button><b>Edit my details</b><button class="lnk" style="text-decoration:none;font-weight:700" data-go="emailcode">Save</button></div>
       <div class="card">
         <label class="field" for="ed-name" style="margin-top:0">Full name</label>
         <input id="ed-name" type="text" value="Dan Whitaker" autocomplete="name">
         <label class="field" for="ed-phone">Mobile number</label>
         <input id="ed-phone" type="tel" value="(214) 555-0187" autocomplete="tel">
         <label class="field" for="ed-email">Email</label>
-        <input id="ed-email" type="email" value="dan.w@example.com" autocomplete="email">
+        <input id="ed-email" type="email" value="dan.whitaker@example.com" autocomplete="email">
         <p class="sub" style="font-size:12.5px;margin-top:8px">If you change your email, we send a code to the new address to confirm it. You'll sign in with the new email after that.</p>
       </div>
-      <p class="footer-note">Changes show on your open orders right away, so your baker can reach you.</p>
+      <button class="btn primary" data-go="emailcode">Save</button>
+      <p class="footer-note">Changes show on your open orders right away, so your baker can reach you. Name and phone are saved at every bakery you order from. Before your first order, they're saved with that order.</p>
     </section>
 
-    <!-- 1. SHOP PAGE -->
-    <section class="screen" id="shop" data-url="crumbook.app/cake-flavors-by-indira">
-      <div class="appbar" style="margin-bottom:8px"><span></span><button class="back" data-go="home" style="font-weight:600">My orders</button></div>
-      <div class="cover"><div class="avatar">CF</div></div>
-      <div class="title">Cake Flavors by Indira</div>
-      <p class="sub">Custom celebration cakes, cake pops and cupcakes, baked to order in Prosper, TX.</p>
-      <p class="sub" style="margin-top:6px"><span class="stars">★★★★★</span> 4.9 · 38 reviews</p>
-      <div style="margin:16px 0"><button class="btn primary" data-go="request">Request a cake</button></div>
-      <div class="card">
-        <div class="h">What I make</div>
-        <div class="product"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub">From $65 · 1–3 tiers · Book 10 days ahead</p></div></div>
-        <div class="product"><div class="ph" style="background:linear-gradient(135deg,#efe7f6,#d9c8e9)">🍭</div><div style="flex:1"><b style="font-size:15px">Cake pops</b><p class="sub">From $36 a dozen · Book 5 days ahead</p></div></div>
-        <div class="product"><div class="ph" style="background:linear-gradient(135deg,#f7ece2,#ead4bf)">🧁</div><div style="flex:1"><b style="font-size:15px">Cupcakes</b><p class="sub">From $3.50 each · 6 minimum · Book 5 days ahead</p></div></div>
+    <!-- SIGNED IN: Confirm new email (C-24) -->
+    <section class="screen" id="emailcode" data-url="crumbook.app/me/account/edit">
+      <div style="text-align:center;padding:22px 10px 10px">
+        <div class="avatar" style="margin:0 auto 14px;width:56px;height:56px;border-radius:16px">✓</div>
+        <div class="title">Confirm your email</div>
+        <p class="sub">We sent a 6-digit code to <b>dan.whitaker@example.com</b>.</p>
       </div>
       <div class="card">
+        <input type="text" inputmode="numeric" value="118204" aria-label="6-digit code" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
+        <div style="margin-top:12px"><button class="btn primary" data-go="account">Confirm</button></div>
+        <button class="btn ghost">Resend code</button>
+      </div>
+      <p class="footer-note">Until you confirm, you keep signing in with dan.w@example.com. <button class="lnk" data-go="account">Keep my current email</button></p>
+      <p class="footer-note">With secure email change on, your current email gets a code too, and both must confirm. Afterwards: “You now sign in with dan.whitaker@example.com.”</p>
+    </section>
+
+    <!-- SIGNED IN: Delete account (C-25) -->
+    <section class="screen" id="deleteme" data-url="crumbook.app/me/account">
+      <div class="card" style="border-color:rgba(176,58,72,.35);margin-top:8px">
+        <div class="h">Delete your account?</div>
+        <p class="sub">This signs you out and removes your email and phone number from every bakery. You can't open your orders here afterwards. Bakers keep your name, orders and payments for their records.</p>
+        <div style="margin-top:14px"><button class="btn primary" style="background:var(--danger)" data-go="home">Delete my account</button></div>
+        <button class="btn ghost" data-go="account">Keep my account</button>
+      </div>
+    </section>
+
+    <!-- SIGNED IN: All receipts (C-19) -->
+    <section class="screen" id="allreceipts" data-url="crumbook.app/me/receipts">
+      <div class="title">Receipts</div>
+      <div class="olist" style="margin-top:12px">
+        <button class="orow" data-go="receipts"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub">#1036 · Cake Flavors by Indira · Dec 10</p></div><span style="font-size:13px">$172.50 paid</span><span class="chev">›</span></button>
+        <button class="orow" data-go="receipts"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Birthday cake</b><p class="sub">#1021 · Cake Flavors by Indira · Oct 30</p></div><span style="font-size:13px">$95.00 paid</span><span class="chev">›</span></button>
+      </div>
+      <p class="footer-note">Every order with a payment. Receipts show here once your baker records a payment.</p>
+    </section>
+
+
+    <!-- 1. SHOP PAGE (C-01) -->
+    <section class="screen" id="shop" data-url="crumbook.app/cake-flavors-by-indira">
+      <div class="cover"><div class="avatar">CF</div></div>
+      <div class="title">Cake Flavors by Indira</div>
+      <p class="sub">Custom celebration cakes, cake pops and cupcakes, baked to order.</p>
+      <p class="sub" style="font-size:12.5px;margin-top:4px">Prosper, TX</p>
+      <div style="margin:16px 0 12px"><button class="btn primary" data-go="request">Request an order</button></div>
+      <div class="card">
         <div class="h">Recent work</div>
-        <div class="grid3">
-          <div class="ph" style="background:linear-gradient(135deg,#f3dfe7,#dcb7c7)">🎂</div>
-          <div class="ph" style="background:linear-gradient(135deg,#e5eef6,#c4d6e8)">🧁</div>
-          <div class="ph" style="background:linear-gradient(135deg,#f6efe2,#e6d3b3)">🎂</div>
-        </div>
-        <p class="sub" style="margin:14px 0 8px">See more of my latest cakes:</p>
+        <p class="sub" style="margin:-4px 0 10px;font-size:12.5px">See my latest cakes:</p>
         <div class="social">
           <a href="https://instagram.com/cakeflavorsbyindira" target="_blank" rel="noopener"><span>◎</span>Instagram</a>
           <a href="https://facebook.com/cakeflavorsbyindira" target="_blank" rel="noopener"><span>f</span>Facebook</a>
           <a href="https://youtube.com/@cakeflavorsbyindira" target="_blank" rel="noopener"><span>▶</span>YouTube</a>
         </div>
       </div>
+      <details class="card menu-card">
+        <summary><b style="font-size:16px">What I make</b><span class="meta">5 items</span><span class="chev">›</span></summary>
+        <div style="margin-top:8px">
+          <div class="product" data-go="request"><div class="ph" style="width:46px;background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub">From $65 · Book 10 days ahead</p></div><span class="chev" style="color:#C4C4C7;font-size:18px">›</span></div>
+          <div class="product" data-go="request"><div class="ph" style="width:46px;background:linear-gradient(135deg,#efe7f6,#d9c8e9)">🍭</div><div style="flex:1"><b style="font-size:15px">Cake pops</b><p class="sub">From $36 / dozen · Book 5 days ahead</p></div><span class="chev" style="color:#C4C4C7;font-size:18px">›</span></div>
+          <div class="product" data-go="request"><div class="ph" style="width:46px;background:linear-gradient(135deg,#f7ece2,#ead4bf)">🧁</div><div style="flex:1"><b style="font-size:15px">Cupcakes</b><p class="sub">From $3.50 / each · 6 minimum · Book 5 days ahead</p></div><span class="chev" style="color:#C4C4C7;font-size:18px">›</span></div>
+          <div class="product" data-go="request"><div class="ph" style="width:46px;background:linear-gradient(135deg,#e5eef6,#c4d6e8)">🍪</div><div style="flex:1"><b style="font-size:15px">Decorated sugar cookies</b><p class="sub">From $42 / dozen · Book 7 days ahead</p></div><span class="chev" style="color:#C4C4C7;font-size:18px">›</span></div>
+          <div class="product" data-go="request"><div class="ph" style="width:46px;background:linear-gradient(135deg,#f6efe2,#e6d3b3)">🍰</div><div style="flex:1"><b style="font-size:15px">Cookie cake</b><p class="sub">From $30 · Book 3 days ahead</p></div><span class="chev" style="color:#C4C4C7;font-size:18px">›</span></div>
+        </div>
+      </details>
       <div class="card">
         <div class="h">Good to know</div>
-        <p class="sub">Pickup in Prosper, TX · Delivery within 10 miles for $15 · 50% deposit books your date · Our kitchen handles wheat, eggs, milk, soy and nuts.</p>
-        <p class="sub" style="margin-top:8px">Questions? (469) 555-0100 · hello@cakeflavors.example</p>
+        <p class="sub">Pickup in Prosper, TX · Delivery within 10 miles for $15 · 50% deposit books your date.</p>
+        <p class="sub" style="margin-top:6px">Our kitchen handles wheat, eggs, milk, soy and nuts.</p>
+        <p class="sub" style="margin-top:8px;font-size:12.5px">Questions? <a href="#" style="color:var(--accent)">(469) 555-0100</a> · <a href="#" style="color:var(--accent)">hello@cakeflavors.example</a></p>
       </div>
-      <button class="btn ghost" data-go="order">Already ordered? Open your order</button>
+      <button class="btn ghost" data-go="myorders">Already ordered? Open your order</button>
       <p class="footer-note">Powered by Crumbook</p>
+      <p class="footer-note" style="margin-top:4px">The request button reads “Request a cake” when a baker sells only cakes. If a baker has no products on, the page says “Not taking new orders right now”.</p>
     </section>
+
+
+
 
     <!-- 2. REQUEST FORM -->
     <section class="screen" id="request" data-url="crumbook.app/cake-flavors-by-indira/request">
-      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="shop">‹ Back</button>
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="shop">‹ Cake Flavors by Indira</button>
       <div class="title">Request a cake</div>
-      <p class="sub">Tell me what you have in mind. I'll reply with a quote within 24 hours.</p>
+      <p class="sub">Tell Cake Flavors by Indira what you have in mind. You'll get a quote before you pay anything.</p>
 
       <div class="card" style="margin-top:14px">
         <div class="h">What would you like?</div>
         <div class="chips" data-single>
-          <div class="chip on">Custom cake</div><div class="chip">Cake pops</div><div class="chip">Cupcakes</div>
+          <div class="chip on">Custom celebration cake</div><div class="chip">Cake pops</div><div class="chip">Cupcakes</div><div class="chip">Decorated sugar cookies</div><div class="chip">Cookie cake</div>
         </div>
+        <p class="sub" style="margin-top:8px;font-size:12.5px">From $65. The final price comes in the quote.</p>
         <label class="field">How many guests?</label>
         <input type="number" id="guests" value="20" min="1">
         <p class="sub" id="suggest" style="margin-top:8px;color:var(--accent)">Suggested: 8″ two-tier (serves about 24)</p>
@@ -374,8 +448,9 @@
         <select><option>Birthday</option><option>Baby shower</option><option>Wedding</option><option>Graduation</option><option>Other</option></select>
         <label class="field">Will the cake travel more than 30 minutes?</label>
         <div class="seg"><button>Yes</button><button class="on">No</button></div>
-        <label class="field">Allergies we should know about</label>
+        <label class="field">Allergies we should know about (optional)</label>
         <input type="text" placeholder="e.g. tree nuts">
+        <p class="sub" style="margin-top:6px;font-size:12.5px">Our kitchen handles wheat, eggs, milk, soy and nuts.</p>
         <label class="field">Anything else?</label>
         <textarea placeholder="Colors, theme, details…">Navy and gold, simple and elegant.</textarea>
       </div>
@@ -385,41 +460,45 @@
         <label class="field">Name</label><input type="text" value="Dan Whitaker">
         <label class="field">Mobile number</label><input type="tel" value="(214) 555-0187">
         <label class="field">Email</label><input type="email" value="dan.w@example.com">
+        <p class="sub" style="margin-top:6px;font-size:12.5px">We'll email you a code to confirm it's you. Signed in, this shows your email with “Not you?” instead.</p>
         <label class="check"><input type="checkbox"> Send me news and open dates from Cake Flavors by Indira (email, optional)</label>
       </div>
       <button class="btn primary" data-go="verify">Send request</button>
-      <p class="footer-note">This is a request, not a booking. Your date is held once you pay the deposit.</p>
+      <p class="footer-note">This is a request, not a booking. Your date is held once you pay the deposit. Estimate: $110.00.</p>
     </section>
 
-    <!-- 3. VERIFY -->
-    <section class="screen" id="verify" data-url="crumbook.app/verify">
-      <div style="text-align:center;padding:40px 10px 10px">
+
+    <!-- 3. VERIFY (C-05) -->
+    <section class="screen" id="verify" data-url="crumbook.app/cake-flavors-by-indira/request">
+      <div style="text-align:center;padding:22px 10px 10px">
         <div class="avatar" style="margin:0 auto 14px;width:56px;height:56px;border-radius:16px">✓</div>
         <div class="title">Check your email</div>
-        <p class="sub">We emailed a 6-digit code to dan.w@example.com.<br>It keeps your order private.</p>
+        <p class="sub">We emailed a 6-digit code to <b>dan.w@example.com</b>.<br>It keeps your order private.</p>
       </div>
       <div class="card">
-        <input type="text" inputmode="numeric" value="4 8 2 9 1 6" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
-        <div style="margin-top:14px"><button class="btn primary" data-go="sent">Verify</button></div>
+        <input type="text" inputmode="numeric" value="482916" aria-label="6-digit code" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
+        <div style="margin-top:14px"><button class="btn primary" data-go="sent">Verify and send request</button></div>
         <button class="btn ghost">Resend code</button>
+        <button class="btn ghost" style="font-size:14px" data-go="request">Change email or edit my request</button>
       </div>
       <p class="footer-note">No password needed. Next time, the same email opens all your orders.</p>
     </section>
 
-    <!-- 4. SENT -->
+
+    <!-- 4. SENT (C-05) -->
     <section class="screen" id="sent" data-url="crumbook.app/o/x7k2p9">
-      <div style="text-align:center;padding:40px 10px 10px">
+      <div style="text-align:center;padding:26px 10px 10px">
         <div style="width:64px;height:64px;border-radius:50%;background:rgba(46,125,91,.12);color:var(--success);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px">✓</div>
         <div class="title">Request sent</div>
-        <p class="sub">Indira usually replies within 24 hours. We'll email you when your quote is ready.</p>
+        <p class="sub">Cake Flavors by Indira will review it and send you a quote. This page updates when it's ready.</p>
       </div>
       <div class="card">
         <div class="row"><span>Request</span><span>#1042</span></div>
-        <div class="row"><span>Cake</span><span>8″ two-tier, chocolate fudge</span></div>
-        <div class="row"><span>Pickup</span><span>Thu, Dec 17 · 10:00 AM</span></div>
+        <div class="row"><span>Cupcakes</span><span>× 24, Vanilla bean, Buttercream</span></div>
+        <div class="row"><span>Pickup</span><span>Sat, Jan 9 · 10:00 AM</span></div>
       </div>
-      <button class="btn secondary" data-go="order">View my order page</button>
-      <p class="footer-note">Save this page: crumbook.app/o/x7k2p9</p>
+      <p class="footer-note">Save this page: crumbook.app/o/x7k2p9 <button class="lnk">Copy link</button></p>
+      <p class="footer-note">If some photos fail to upload, a note says the request was still sent and suggests texting them to the baker.</p>
     </section>
 
     <!-- 5. TEXT FROM BAKER (path 2) -->
@@ -427,50 +506,76 @@
       <p class="meta" style="text-align:center;margin:10px 0">Text from Indira's phone · Today 2:14 PM</p>
       <div class="sms">
         Hi Dan, this is Cake Flavors by Indira. Here's the order we discussed: 3 dozen cake pops for Sat, Dec 12. Review the details, ask for changes or confirm and pay your deposit here:<br>
-        <a href="#" data-go="quote">crumbook.app/o/k3m8q1</a>
+        <a href="#" data-go="signin">crumbook.app/o/k3m8q1</a>
       </div>
       <p class="footer-note">When a baker enters an order from a DM or call, the customer gets an email with the link, and the baker can text the same link from their own phone with one tap. Opening the link asks for a 6-digit email code, then shows the quote.</p>
-      <button class="btn primary" style="margin-top:12px" data-go="quote">Open the link</button>
+      <button class="btn primary" style="margin-top:12px" data-go="signin">Open the link</button>
     </section>
 
-    <!-- 6. QUOTE + TERMS -->
+    <!-- PATH 2: sign in to see your order (C-05) -->
+    <section class="screen" id="signin" data-url="crumbook.app/o/k3m8q1">
+      <div style="text-align:center;padding:22px 6px 8px">
+        <div class="avatar" style="margin:0 auto 14px;width:60px;height:60px;border-radius:16px;font-size:26px">🎂</div>
+        <div class="title">Sign in to see your order</div>
+        <p class="sub">Use the email you gave your baker. We'll send you a 6-digit code; it keeps your order private.</p>
+      </div>
+      <div class="card">
+        <label class="field" style="margin-top:0">Email you used to order</label>
+        <input type="email" value="dan.w@example.com">
+        <div style="margin-top:14px"><button class="btn primary" data-go="quote">Email me a code</button></div>
+      </div>
+      <p class="footer-note">If the email doesn't match the order: “Order not found. You're signed in as … Make sure it's the email you gave your baker.”</p>
+    </section>
+
+
+    <!-- 6. QUOTE + TERMS + SIGNATURE (C-07, B-30) -->
     <section class="screen" id="quote" data-url="crumbook.app/o/k3m8q1">
-      <div style="display:flex;gap:12px;align-items:center;margin:4px 0 14px">
+      <div style="display:flex;gap:12px;align-items:center;margin:4px 0 12px">
         <div class="avatar">CF</div>
-        <div style="flex:1"><b>Cake Flavors by Indira</b><p class="sub">Quote #1040 for Jordan Ellis</p></div>
-        <span class="pill">Quote</span>
+        <div style="flex:1"><b>Quote #1039 for Dan Whitaker</b><p class="sub">Cake Flavors by Indira</p></div>
+        <span class="pill warning">Quote</span>
       </div>
       <div class="card">
         <div class="h">Your order</div>
-        <div class="row"><span>Cake pops, 3 dozen (birthday cake, pastel)</span><span>$108.00</span></div>
-        <div class="row"><span>Individually bagged</span><span>$18.00</span></div>
+        <div class="row"><span>Cake pops × 3 dozen<br><span class="meta">Pastel pink and white, sprinkles</span></span><span>$108.00</span></div>
+        <div class="row"><span>Gift box packaging</span><span>$18.00</span></div>
         <div class="divider"></div>
         <div class="row total"><span>Total</span><span>$126.00</span></div>
-      </div>
-      <div class="card">
-        <div class="row"><span>Pickup</span><span>Sat, Dec 12 · 10:00 AM</span></div>
-        <div class="row"><span>Deposit to book (50%)</span><b>$63.00</b></div>
-        <div class="row"><span>Balance due</span><span>Thu, Dec 10</span></div>
-        <p class="sub" style="margin-top:6px;color:var(--warning)">This quote expires in 41 hours.</p>
+        <div class="row"><span>Deposit to book (50%)</span><span>$63.00</span></div>
+        <div class="row"><span>Balance due Thu, Dec 10</span><span>$63.00</span></div>
+        <p class="sub" style="margin-top:8px;font-size:12.5px">This quote expires in 2 days.</p>
       </div>
       <div class="card">
         <div class="h">Terms</div>
-        <label class="check"><input type="checkbox" checked> <span><b>Deposit and cancellation.</b> Deposits are non-refundable within 7 days of pickup. Earlier cancellations receive a 50% deposit refund.</span></label>
-        <label class="check"><input type="checkbox" checked> <span><b>Pickup.</b> Please arrive within your pickup window. Cakes are your responsibility once picked up.</span></label>
-        <label class="check"><input type="checkbox" checked> <span><b>Allergens.</b> This kitchen handles wheat, eggs, milk, soy and nuts.</span></label>
-        <label class="check"><input type="checkbox"> <span><b>Design likeness.</b> Each order is handmade. Inspiration photos guide the design; an exact copy isn't guaranteed.</span></label>
+        <label class="check"><input type="checkbox" checked><span><b>Deposit and cancellation.</b> The 50% deposit holds your date and isn't refundable within 7 days of pickup.</span></label>
+        <label class="check"><input type="checkbox" checked><span><b>Pickup.</b> Please arrive in your time window; the address is shared once you're booked.</span></label>
+        <label class="check"><input type="checkbox" checked><span><b>Allergens.</b> Our kitchen handles wheat, eggs, milk, soy and nuts.</span></label>
+        <label class="check"><input type="checkbox"><span><b>Design likeness.</b> Inspiration photos guide the design; handmade work won't be an exact copy.</span></label>
         <label class="field">Type your full name to sign</label>
-        <input type="text" placeholder="Jordan Ellis">
+        <input type="text" value="Dan Whitaker" autocomplete="name">
+        <div style="margin-top:14px"><button class="btn primary" data-go="pay">Accept and pay $63.00 deposit</button></div>
+        <p class="sub center" style="font-size:12.5px;margin-top:8px">Tick each term to continue.</p>
+        <button class="btn secondary" data-go="changes">Request changes</button>
       </div>
-      <button class="btn primary" data-go="pay">Accept and pay $63.00 deposit</button>
-      <button class="btn secondary" data-go="changes">Request changes</button>
+      <div class="card">
+        <ul class="timeline">
+          <li class="done"><span class="dot">✓</span><span>Request sent <span class="meta">· Dec 1</span></span></li>
+          <li class="now"><span class="dot"></span><span><b>Quote accepted</b><br><span class="meta">Review the quote above</span></span></li>
+          <li class="todo"><span class="dot"></span><span>Deposit paid</span></li>
+          <li class="todo"><span class="dot"></span><span>Baking</span></li>
+          <li class="todo"><span class="dot"></span><span>Ready</span></li>
+          <li class="todo"><span class="dot"></span><span>Picked up</span></li>
+        </ul>
+      </div>
+      <p class="footer-note">Opening this page tells Indira the quote was viewed. <button class="lnk">Cancel this request</button></p>
     </section>
 
-    <!-- 7. REQUEST CHANGES -->
+
+    <!-- 7. REQUEST CHANGES (C-11) -->
     <section class="screen" id="changes" data-url="crumbook.app/o/k3m8q1/changes">
-      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="quote">‹ Back to quote</button>
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="quote">‹ Order #1039</button>
       <div class="title">Request changes</div>
-      <p class="sub">Changes to size, flavor, quantity or date go to Indira, who'll send an updated quote.</p>
+      <p class="sub">Changes to size, flavor, quantity or date go to Cake Flavors by Indira, who'll send an updated quote.</p>
       <div class="card" style="margin-top:14px">
         <label class="field" style="margin-top:0">What would you like to change?</label>
         <textarea>Could we do 4 dozen instead of 3, and keep the pastel colors?</textarea>
@@ -478,43 +583,77 @@
         <div class="grid3"><div class="ph" style="border:1.5px dashed var(--line);background:#fff;color:var(--accent)">+</div></div>
       </div>
       <div class="card">
-        <div class="h">You can update these yourself</div>
-        <label class="field" style="margin-top:0">Allergies</label><input type="text" value="None">
-        <label class="field">Mobile number</label><input type="tel" value="(469) 555-0175">
+        <div class="h">Order details</div>
+        <label class="field" style="margin-top:0">Date</label><input type="text" value="Sat, Dec 12">
+        <label class="field">Cake pops quantity</label><input type="number" value="48">
+        <label class="field">Allergies</label><input type="text" value="None">
+        <label class="field">Pickup or delivery</label>
+        <div class="seg"><button class="on">Pickup</button><button>Delivery</button></div>
+        <p class="sub" style="margin-top:8px;font-size:12.5px">The current quote is withdrawn until Cake Flavors by Indira sends the updated one.</p>
       </div>
-      <button class="btn primary" data-go="order">Send to Indira</button>
+      <button class="btn primary" data-go="sent">Send to Cake Flavors by Indira</button>
+      <div class="card" style="margin-top:12px">
+        <div class="h">You can update these yourself</div>
+        <label class="field" style="margin-top:0">Name</label><input type="text" value="Dan Whitaker">
+        <label class="field">Mobile number</label><input type="tel" value="(214) 555-0187">
+        <p class="sub" style="margin-top:8px;font-size:12.5px">Email: dan.w@example.com</p>
+        <div style="margin-top:10px"><button class="btn secondary">Save contact details</button></div>
+      </div>
+      <p class="footer-note">Before a quote, this page is “Edit your request” and changes apply straight away. Once booked, it shows only your details and asks you to message the baker.</p>
     </section>
 
-    <!-- 8. PAY DEPOSIT -->
+
+    <!-- 8. PAY DEPOSIT (C-07): pay the baker directly, then tell them -->
     <section class="screen" id="pay" data-url="crumbook.app/o/k3m8q1/pay">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="quote">‹ Order #1039</button>
       <div class="title">Pay deposit</div>
-      <p class="sub">Books Sat, Dec 12 at 10:00 AM with Cake Flavors by Indira.</p>
+      <p class="sub">Books Sat, Dec 12 · 10:00 AM with Cake Flavors by Indira.</p>
       <div class="card" style="margin-top:14px">
         <div class="row total"><span>Deposit</span><span>$63.00</span></div>
         <div class="row"><span>Balance later</span><span>$63.00 by Thu, Dec 10</span></div>
       </div>
-      <div class="seg" id="paymode" style="margin-bottom:12px"><button class="on">Card or Apple Pay</button><button>Zelle / Venmo</button></div>
-      <div id="paycard">
-        <button class="btn" style="background:#000;color:#fff">Pay with Apple Pay</button>
-        <div class="card" style="margin-top:12px">
-          <label class="field" style="margin-top:0">Card number</label><input type="text" placeholder="1234 1234 1234 1234">
-          <div style="display:flex;gap:10px"><div style="flex:1"><label class="field">Expiry</label><input type="text" placeholder="MM / YY"></div><div style="flex:1"><label class="field">CVC</label><input type="text" placeholder="123"></div></div>
-          <label class="field">ZIP</label><input type="text" placeholder="75078">
-        </div>
-        <button class="btn primary" data-go="order">Pay $63.00</button>
-        <p class="footer-note">🔒 Secure payment processed by Stripe. Crumbook never sees your card number.</p>
+      <div class="card">
+        <div class="h">How to pay</div>
+        <label class="method sel"><input type="radio" name="pm" checked><div style="flex:1"><b>Zelle</b><p class="sub">indira@cakeflavors.example</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm"><div style="flex:1"><b>Venmo</b><p class="sub">@CakeFlavorsIndira</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm"><div style="flex:1"><b>Cash App</b><p class="sub">$CakeFlavorsIndira</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm"><div style="flex:1"><b>PayPal</b><p class="sub">paypal.me/cakeflavorsindira</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm"><div style="flex:1"><b>Cash</b><p class="sub">Pay the baker in person</p></div></label>
+        <p class="sub" style="font-size:12.5px">Send $63.00 to the Zelle account above and include “Order 1039” in the payment note. Your date is held once Cake Flavors by Indira confirms the payment.</p>
+        <label class="field">Note for Cake Flavors by Indira (optional)</label>
+        <textarea style="min-height:52px" placeholder="e.g. confirmation number"></textarea>
+        <div style="margin-top:12px"><button class="btn primary" data-go="reported">I've sent $63.00</button></div>
       </div>
-      <div id="payoffline" style="display:none">
-        <div class="card">
-          <div class="row"><span>Zelle</span><b>cakeflavors@example.com</b></div>
-          <div class="row"><span>Venmo</span><b>@cakeflavorsbyindira</b></div>
-          <p class="sub" style="margin-top:8px">Include “Order 1040” in the note. Your date is held once Indira confirms the payment.</p>
-        </div>
-        <button class="btn primary" data-go="order">I've sent $63.00</button>
-      </div>
+      <p class="footer-note">With Cash chosen, the buttons are “I'll pay $63.00 in cash” and “I've already paid $63.00 in cash”.</p>
+      <p class="footer-note">You pay Cake Flavors by Indira directly. Card payments aren't available on Crumbook yet.</p>
     </section>
 
-    <!-- 9. ORDER PAGE -->
+    <!-- 8b. PAYMENT REPORTED, waiting for the baker (C-07) -->
+    <section class="screen" id="reported" data-url="crumbook.app/o/k3m8q1">
+      <div class="banner" role="status"><span>Thanks! We told Cake Flavors by Indira you sent $63.00 by Zelle. It shows as paid once they confirm it.</span><button class="lnk" style="text-decoration:none" aria-label="Dismiss">×</button></div>
+      <div style="display:flex;gap:12px;align-items:center;margin:4px 0 12px">
+        <div class="avatar">CF</div>
+        <div style="flex:1"><b>Quote #1039 for Dan Whitaker</b><p class="sub">Cake Flavors by Indira</p></div>
+        <span class="pill warning">Quote</span>
+      </div>
+      <div class="card">
+        <div class="steps"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <ul class="timeline">
+          <li class="done"><span class="dot">✓</span><span>Request sent <span class="meta">· Dec 1</span></span></li>
+          <li class="done"><span class="dot">✓</span><span>Quote accepted <span class="meta">· Dec 3</span></span></li>
+          <li class="now"><span class="dot"></span><span><b>Deposit paid</b><br><span class="meta">Waiting for Cake Flavors by Indira to confirm your $63.00 payment</span></span></li>
+          <li class="todo"><span class="dot"></span><span>Baking</span></li>
+          <li class="todo"><span class="dot"></span><span>Ready</span></li>
+          <li class="todo"><span class="dot"></span><span>Picked up</span></li>
+        </ul>
+      </div>
+      <div class="warning-box">You told Cake Flavors by Indira you paid $63.00 by Zelle on Dec 3. Waiting for them to confirm it. Your order is booked once they do.</div>
+      <button class="btn ghost" data-go="pay">Paid a different amount or way? Tell them</button>
+      <p class="footer-note">The baker confirms with Record payment in the iOS app, which books the order and emails a receipt. On My orders this shows under Upcoming: “Waiting for Cake Flavors by Indira to confirm your deposit”.</p>
+    </section>
+
+
+    <!-- 9. ORDER PAGE (C-06, C-10) -->
     <section class="screen" id="order" data-url="crumbook.app/o/m4t2v7">
       <div style="display:flex;gap:12px;align-items:center;margin:4px 0 12px">
         <div class="avatar">CF</div>
@@ -527,7 +666,7 @@
           <li class="done"><span class="dot">✓</span><span>Request sent <span class="meta">· Nov 28</span></span></li>
           <li class="done"><span class="dot">✓</span><span>Quote accepted <span class="meta">· Nov 29</span></span></li>
           <li class="done"><span class="dot">✓</span><span>Deposit paid <span class="meta">· Nov 30</span></span></li>
-          <li class="now"><span class="dot"></span><span><b>Approve your design</b><br><span class="meta">Indira shared a sketch</span></span></li>
+          <li class="now"><span class="dot"></span><span><b>Approve your design</b><br><span class="meta">Cake Flavors by Indira shared a design</span></span></li>
           <li class="todo"><span class="dot"></span><span>Baking</span></li>
           <li class="todo"><span class="dot"></span><span>Ready</span></li>
           <li class="todo"><span class="dot"></span><span>Delivered</span></li>
@@ -538,30 +677,34 @@
         <div class="h">Delivery</div>
         <div class="row"><span>When</span><span>Thu, Dec 10 · 12:00 PM</span></div>
         <div class="row"><span>Where</span><span>1450 Frontier Pkwy, Prosper</span></div>
-        <p class="sub" style="margin-top:4px">Delivery notes from Indira: someone must be home to receive the cake. Questions? (469) 555-0100</p>
-        <div style="display:flex;gap:8px;margin-top:10px">
-          <button class="btn secondary" style="font-size:13.5px;padding:10px">Add to Apple Calendar</button>
-          <button class="btn secondary" style="font-size:13.5px;padding:10px;margin-top:0">Add to Google</button>
-        </div>
+        <p class="sub" style="font-size:12.5px;margin-top:4px">Delivery notes from Cake Flavors by Indira: someone must be home to receive the cake.</p>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn secondary" style="font-size:13px;padding:9px">Add to Apple Calendar</button><button class="btn secondary" style="font-size:13px;padding:9px;margin-top:0">Add to Google</button></div>
       </div>
       <div class="card">
-        <div class="h">Your cake</div>
-        <div class="row"><span>Custom cake</span><span>10″, 3 tiers, vanilla bean, fondant</span></div>
-        <div class="row"><span>Inscription</span><span>“Congratulations Ana &amp; Luis”</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h">Your order</div></div>
+        <div class="row"><span>Custom celebration cake</span><span>× 1, 8″ two-tier, Chocolate fudge</span></div>
+        <div class="row"><span>Guests</span><span>30</span></div>
+        <div class="row"><span>Inscription</span><span>“Happy 40th, Sam!”</span></div>
         <div class="row"><span>Allergies</span><span>None</span></div>
+        <div class="row"><span>What is the occasion?</span><span>Birthday</span></div>
+        <div class="row"><span>Your contact</span><span>Dan Whitaker · (214) 555-0187</span></div>
+        <button class="lnk" style="text-decoration:none;font-size:13.5px;margin-top:6px" data-go="design">Design and photos (3) ›</button>
       </div>
       <div class="card">
         <div class="h">Payments</div>
         <div class="row"><span>Total</span><span>$345.00</span></div>
         <div class="row"><span>Paid</span><span>$172.50</span></div>
-        <div class="row total"><span>Balance due Dec 8</span><span>$172.50</span></div>
-        <button class="btn secondary" style="margin-top:8px" data-go="balance">Pay balance</button>
+        <div class="row total"><span>Balance due Tue, Dec 8</span><span>$172.50</span></div>
+        <div style="margin-top:10px"><button class="btn secondary" data-go="balance">Pay balance</button></div>
         <button class="btn ghost" data-go="receipts">Receipts</button>
       </div>
-      <div class="card" data-go="chat" style="cursor:pointer">
-        <div class="row" style="padding:0"><b style="color:var(--ink)">Messages</b><span class="pill">1 new</span></div>
-        <p class="sub" style="margin-top:6px">Indira: Here's the sketch. Let me know if you'd like the roses on the left side instead.</p>
-      </div>
+      <button class="card" data-go="chat" style="width:100%;text-align:left;font:inherit;cursor:pointer;display:block">
+        <div style="display:flex;justify-content:space-between"><b>Messages</b><span class="pill">1 new</span></div>
+        <p class="sub" style="margin-top:4px">Cake Flavors by Indira: Absolutely, that's no extra charge. I'll update the sketch tonight.</p>
+      </button>
+      <p class="footer-note">Cake Flavors by Indira: <a href="#" style="color:var(--accent)">text (469) 555-0100</a> · <a href="#" style="color:var(--accent)">hello@cakeflavors.example</a></p>
+      <p class="footer-note"><button class="lnk" data-go="shop">Place another order with Cake Flavors by Indira</button></p>
+      <p class="footer-note">The page refreshes when you come back to the tab, so the baker's updates show. Requests not yet booked show “Cancel this request”. Ended orders show a short note and “Place a new order”.</p>
     </section>
 
     <!-- 10. DESIGN APPROVAL -->
@@ -575,15 +718,17 @@
           <div class="pin" style="left:62%;top:44%">1</div>
         </div>
         <div class="row" style="margin-top:8px"><span>Sketch v1 · Cascading roses</span><span class="meta">Shared Dec 4</span></div>
-        <div style="background:var(--bg);border-radius:10px;padding:10px;font-size:13.5px;margin-top:6px"><b style="color:var(--accent)">1</b> Could we add a little gold leaf on the middle tier?</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><b style="color:var(--accent)">1</b><input type="text" value="Could we add a little gold leaf on the middle tier?" style="font-size:13.5px;padding:9px"><button class="lnk" style="text-decoration:none" aria-label="Remove comment 1">×</button></div>
+        <label class="field">General comment</label><input type="text" placeholder="Anything else about the design">
       </div>
       <div class="card">
         <div class="h">Your inspiration</div>
         <div class="grid3"><div class="ph" style="background:linear-gradient(135deg,#f6efe2,#e9d6b6)">🖼</div><div class="ph" style="background:linear-gradient(135deg,#efe9f3,#d6c8e0)">🖼</div></div>
       </div>
       <button class="btn primary" data-go="order">Approve design</button>
-      <button class="btn secondary" data-go="chat">Send comments to Indira</button>
-      <p class="footer-note">After you approve, design changes need the baker's OK. Changes lock 72 hours before delivery.</p>
+      <button class="btn secondary" data-go="chat">Send comments to Cake Flavors by Indira</button>
+      <p class="footer-note">After you approve, design changes need Cake Flavors by Indira's OK. Changes lock 72 hours before delivery.</p>
+      <p class="footer-note">Comments are sent as one message, like “Comments on sketch v1: 1. Could we add…”. After approval this page shows the finished-order photos and a “Message the baker about the design” button.</p>
     </section>
 
     <!-- 11. CHAT -->
@@ -594,53 +739,75 @@
       <div class="bubble me">Love it! Could we add a little gold leaf on the middle tier?<div class="meta" style="color:rgba(255,255,255,.75)">12:14 PM</div></div>
       <div class="bubble them">Absolutely, that's no extra charge. I'll update the sketch tonight.<div class="meta">Indira · 12:40 PM</div></div>
       <div style="display:flex;gap:8px;margin-top:16px;align-items:center">
-        <button class="btn secondary" style="width:46px;padding:11px">📷</button>
         <input type="text" placeholder="Message" style="flex:1">
         <button class="btn primary" style="width:auto;padding:12px 16px">Send</button>
       </div>
-      <p class="footer-note">You'll get an email when Indira replies.</p>
+      <p class="footer-note">You'll get an email when Cake Flavors by Indira replies. New replies also show on My orders under Needs your action for a week.</p>
     </section>
 
-    <!-- 12. BALANCE + TIP -->
+
+    <!-- 10. PAY BALANCE + TIP (C-09, C-17) -->
     <section class="screen" id="balance" data-url="crumbook.app/o/m4t2v7/pay">
       <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="order">‹ Order #1036</button>
       <div class="title">Pay balance</div>
-      <div class="card" style="margin-top:12px">
+      <div class="card" style="margin-top:14px">
         <div class="row"><span>Balance</span><span>$172.50</span></div>
-        <div class="row"><span>Tip</span><span id="tipamt">$0.00</span></div>
+        <div class="row"><span>Tip</span><span id="tipamt">$25.88</span></div>
         <div class="divider"></div>
-        <div class="row total"><span>Total today</span><span id="paytotal">$172.50</span></div>
+        <div class="row total"><span>Total today</span><span id="paytotal">$198.38</span></div>
       </div>
       <div class="card">
-        <div class="h">Add a tip? <span class="meta" style="font-weight:400">Optional · 100% goes to Indira</span></div>
-        <div class="chips" data-single id="tips">
-          <div class="chip tip on" data-tip="0">No tip</div>
-          <div class="chip tip" data-tip="10">10%</div>
-          <div class="chip tip" data-tip="15">15%</div>
-          <div class="chip tip" data-tip="20">20%</div>
+        <div class="h">Add a tip? <span class="meta" style="font-weight:400">Optional · 100% goes to Cake Flavors by Indira</span></div>
+        <div class="chips" data-single>
+          <div class="chip tip" data-tip="0">No tip</div><div class="chip tip" data-tip="10">10%</div><div class="chip tip on" data-tip="15">15%</div><div class="chip tip" data-tip="20">20%</div><div class="chip tip">Other</div>
         </div>
       </div>
-      <button class="btn" style="background:#000;color:#fff">Pay with Apple Pay</button>
-      <button class="btn primary" data-go="receipts">Pay by card</button>
-      <button class="btn ghost">Pay at pickup instead</button>
+      <div class="card">
+        <div class="h">How to pay</div>
+        <label class="method sel"><input type="radio" name="pm2" checked><div style="flex:1"><b>Zelle</b><p class="sub">indira@cakeflavors.example</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm2"><div style="flex:1"><b>Venmo</b><p class="sub">@CakeFlavorsIndira</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm2"><div style="flex:1"><b>Cash App</b><p class="sub">$CakeFlavorsIndira</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm2"><div style="flex:1"><b>PayPal</b><p class="sub">paypal.me/cakeflavorsindira</p></div><span class="copy">Copy</span></label>
+        <label class="method"><input type="radio" name="pm2"><div style="flex:1"><b>Cash</b><p class="sub">Pay the baker in person</p></div></label>
+        <p class="sub" style="font-size:12.5px">Send the total to the Zelle account above and include “Order 1036” in the payment note.</p>
+        <div style="margin-top:12px"><button class="btn primary" data-go="order">I've sent the total</button></div>
+      </div>
+      <button class="btn ghost">Pay at delivery instead</button>
+      <p class="footer-note">You pay Cake Flavors by Indira directly. Card payments aren't available on Crumbook yet.</p>
     </section>
 
-    <!-- 13. RECEIPTS -->
+
+    <!-- 11. RECEIPTS (C-19) -->
     <section class="screen" id="receipts" data-url="crumbook.app/o/m4t2v7/receipts">
       <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="order">‹ Order #1036</button>
       <div class="title">Receipts</div>
       <div class="card" style="margin-top:12px">
         <div class="row"><span>Deposit · Zelle<br><span class="meta">Nov 30 · R-2001</span></span><b>$172.50</b></div>
-        <div style="display:flex;gap:8px;margin:6px 0 10px"><button class="btn secondary" style="font-size:13px;padding:8px">Download PDF</button><button class="btn secondary" style="font-size:13px;padding:8px;margin-top:0">Email me</button></div>
-        <div class="divider"></div>
-        <div class="row"><span>Balance · Card<br><span class="meta">Dec 8 · R-2014</span></span><b>$172.50</b></div>
-        <div style="display:flex;gap:8px;margin-top:6px"><button class="btn secondary" style="font-size:13px;padding:8px">Download PDF</button><button class="btn secondary" style="font-size:13px;padding:8px;margin-top:0">Email me</button></div>
+        <button class="lnk" style="text-decoration:none;font-size:13.5px" data-go="print">Download PDF</button>
       </div>
       <div class="card">
-        <div class="row"><span>Quote #1036</span><button class="btn ghost" style="width:auto;padding:0;font-size:14px">View</button></div>
-        <div class="row"><span>Invoice #1036</span><button class="btn ghost" style="width:auto;padding:0;font-size:14px">View</button></div>
+        <div class="row"><span>Invoice #1036</span><button class="lnk" style="text-decoration:none" data-go="print">View</button></div>
       </div>
       <p class="footer-note">Receipts are also sent by email for every payment, including cash, Zelle and Venmo.</p>
+    </section>
+
+    <!-- 12. PRINT OR SAVE PDF (C-19) -->
+    <section class="screen" id="print" data-url="crumbook.app/o/m4t2v7/print/receipt/R-2001">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="receipts">‹ Order #1036</button>
+      <div style="margin-bottom:12px"><button class="btn primary" style="width:auto;padding:9px 16px;font-size:14px">Print or save PDF</button></div>
+      <div class="card" style="background:#fff">
+        <div style="display:flex;gap:10px;align-items:center"><div class="avatar" style="width:36px;height:36px;font-size:13px">CF</div><div><b style="font-size:16px">Cake Flavors by Indira</b><p class="sub" style="font-size:12px">Prosper, TX · hello@cakeflavors.example</p></div></div>
+        <div class="divider" style="margin:12px 0"></div>
+        <div class="h">Receipt R-2001</div>
+        <div class="row"><span>Order</span><span>#1036 · Dan Whitaker</span></div>
+        <div class="row"><span>Paid</span><span>Nov 30 · Zelle</span></div>
+        <div class="row total"><span>Amount</span><span>$172.50</span></div>
+        <div class="divider"></div>
+        <div class="row"><span>Total</span><span>$345.00</span></div>
+        <div class="row"><span>Balance due Tue, Dec 8</span><span>$172.50</span></div>
+        <p class="sub center" style="margin-top:12px;font-size:12.5px">Thank you for your order!</p>
+      </div>
+      <p class="footer-note">The same page prints quotes and invoices. The top bar and buttons are hidden when printed.</p>
     </section>
   </div>
 </main>
@@ -655,7 +822,7 @@
     railBtns.forEach(b=>b.classList.toggle('active',b.dataset.go===id));
     const s=document.getElementById(id);
     document.getElementById('url').textContent=s.dataset.url||'';
-    s.scrollTop=0; mnav.value=id;
+    s.scrollTop=0; mnav.value=id; if(typeof renderBar==='function') renderBar(id);
   }
   document.addEventListener('click',e=>{
     const t=e.target.closest('[data-go]'); if(t){e.preventDefault();go(t.dataset.go);return}
@@ -707,15 +874,34 @@
     e.addEventListener('click',()=>{if(e.classList.contains('full'))return;cal.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));e.classList.add('sel')});
     cal.appendChild(e);
   }
-  // Signed-in pages get a top bar: back to My orders, and the account button.
-  const signedIn=['sent','quote','changes','pay','order','design','chat','balance','receipts'];
-  signedIn.forEach(id=>{
-    const s=document.getElementById(id); if(!s) return;
-    const bar=document.createElement('div'); bar.className='appbar';
-    bar.innerHTML='<button class="back" data-go="myorders">‹ My orders</button><button class="me-btn" data-go="account" aria-label="My account">DW</button>';
-    s.prepend(bar);
-  });
-  document.querySelectorAll('.switch').forEach(sw=>sw.addEventListener('click',()=>{sw.classList.toggle('on');sw.setAttribute('aria-pressed',sw.classList.contains('on'))}));
+  // Top bar, as in Crumbook-web: brand or a way back on the left; "My orders" and the account button on the right.
+  const BAR={
+    home:['brand',''], code:['brand',''], signin:['brand','orders'],
+    shop:['brand','orders'], request:['brand','orders'], verify:['brand','orders'],
+    sent:['orders','me'], quote:['orders','me'], changes:['orders','me'], pay:['orders','me'], reported:['orders','me'],
+    order:['orders','me'], design:['orders','me'], chat:['orders','me'], balance:['orders','me'], receipts:['orders','me'], print:['orders','me'],
+    myorders:['brand','me'], account:['orders','me'], editme:['account','me'], emailcode:['account','me'], deleteme:['orders','me'], allreceipts:['orders','me'],
+    text:null
+  };
+  const bar=document.getElementById('topbar');
+  function renderBar(id){
+    const c=BAR[id];
+    if(!c){bar.classList.add('hidden');return}
+    bar.classList.remove('hidden');
+    const left=c[0]==='brand'?'<button class="brand" data-go="myorders">Crumbook</button>'
+      :c[0]==='account'?'<button class="back" data-go="account">‹ My account</button>'
+      :'<button class="back" data-go="myorders">‹ My orders</button>';
+    const right=c[1]==='orders'?'<nav><button class="nav-link" data-go="home">My orders</button></nav>'
+      :c[1]==='me'?'<nav><button class="me-btn" data-go="account" aria-label="My account" title="dan.w@example.com">DW</button></nav>'
+      :'<span></span>';
+    bar.innerHTML=left+right;
+  }
+  // Footer on every web page
+  screens.forEach(sc=>{ if(sc.id==='text') return;
+    const f=document.createElement('div'); f.className='site-footer';
+    f.innerHTML='<a href="#">Privacy</a> · <a href="#">Terms</a> · © Crumbook'; sc.appendChild(f); });
+  document.querySelectorAll('.switch').forEach(sw=>sw.addEventListener('click',()=>{sw.classList.toggle('on');sw.setAttribute('aria-checked',sw.classList.contains('on'))}));
+  document.querySelectorAll('.method input').forEach(r=>r.addEventListener('change',()=>{const box=r.closest('.card');box.querySelectorAll('.method').forEach(m=>m.classList.toggle('sel',m.contains(r)))}));
   go('shop');
 </script>
 </body>

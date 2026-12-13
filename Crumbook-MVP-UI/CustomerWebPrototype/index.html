@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumbook – Customer web prototype</title>
+<style>
+  :root{
+    --accent:#7A3E5D; --accent-soft:rgba(122,62,93,.10); --accent-dark:#5f2f48;
+    --bg:#F2F2F7; --card:#FFFFFF; --ink:#1C1C1E; --muted:#6B7280; --line:rgba(60,60,67,.18);
+    --success:#2E7D5B; --warning:#B7791F; --danger:#B03A48; --info:#3B6EA8;
+    --radius:14px;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#E9E7EA;color:var(--ink);display:flex;min-height:100vh}
+  /* Left rail: screen list (prototype navigation only) */
+  .rail{width:280px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);padding:24px 16px;overflow:auto;position:sticky;top:0;height:100vh}
+  .rail h1{font-size:17px;margin:0 0 4px}
+  .rail p{font-size:12.5px;color:var(--muted);margin:0 0 18px;line-height:1.45}
+  .rail h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 8px 6px}
+  .rail button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:9px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .rail button:hover{background:#F4F1F3}
+  .rail button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .rail .req{margin-left:auto;font-size:11px;color:var(--muted);font-weight:500}
+  .stage{flex:1;display:flex;justify-content:center;align-items:flex-start;padding:32px 16px}
+  .phone{width:390px;min-height:780px;background:var(--bg);border-radius:36px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 50px rgba(40,20,30,.16);overflow:hidden;border:8px solid #1d1b1e;position:relative}
+  .browserbar{background:#F7F7F9;border-bottom:1px solid var(--line);padding:10px 14px 8px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:center}
+  .browserbar .lock{font-size:10px}
+  .screen{display:none;padding:16px 16px 28px;max-height:740px;overflow:auto}
+  .screen.active{display:block}
+  /* Components */
+  .card{background:var(--card);border-radius:var(--radius);border:.5px solid var(--line);padding:16px;margin-bottom:12px}
+  .title{font-size:22px;font-weight:700;margin:4px 0 2px}
+  .h{font-size:16px;font-weight:600;margin:0 0 10px}
+  .sub{font-size:13.5px;color:var(--muted);line-height:1.45;margin:0}
+  .row{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;padding:5px 0;gap:12px}
+  .row span:first-child{color:var(--muted)}
+  .row > :last-child{text-align:right}
+  .row.total{font-weight:600;font-size:15px}
+  .row.total span:first-child{color:var(--ink)}
+  .divider{height:.5px;background:var(--line);margin:8px 0}
+  .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;text-align:center}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:var(--accent-dark)}
+  .btn.secondary{background:var(--accent-soft);color:var(--accent)}
+  .btn.ghost{background:none;color:var(--accent);padding:10px}
+  .btn + .btn{margin-top:10px}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+  .pill.success{background:rgba(46,125,91,.1);color:var(--success)}
+  .pill.warning{background:rgba(183,121,31,.1);color:var(--warning)}
+  .pill.info{background:rgba(59,110,168,.1);color:var(--info)}
+  label.field{display:block;font-size:12.5px;color:var(--muted);margin:12px 0 5px;font-weight:500}
+  input[type=text],input[type=tel],input[type=email],input[type=number],textarea,select{width:100%;font:inherit;font-size:15px;padding:12px;border:.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+  textarea{resize:vertical;min-height:72px}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;font-size:14px;cursor:pointer;user-select:none}
+  .chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .chip.off{color:#b5b5bb;text-decoration:line-through;cursor:not-allowed;background:#f7f7f9}
+  .chip small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+  .seg{display:flex;background:#E7E5E9;border-radius:10px;padding:2px}
+  .seg button{flex:1;border:0;background:none;padding:8px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+  .seg button.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+  .ph{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;color:rgba(80,40,60,.55);font-size:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px}
+  .cal .dow{font-size:11px;color:var(--muted);font-weight:600;padding:4px 0}
+  .cal .d{padding:8px 0;border-radius:8px;cursor:pointer}
+  .cal .d.full{color:#c3c3c8;text-decoration:line-through;cursor:not-allowed}
+  .cal .d.sel{background:var(--accent);color:#fff;font-weight:600}
+  .cal .d.empty{cursor:default}
+  .steps{display:flex;gap:4px;margin:10px 0 6px}
+  .steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+  .steps i.on{background:var(--accent)}
+  .timeline{list-style:none;margin:0;padding:0}
+  .timeline li{display:flex;gap:10px;font-size:14px;padding:7px 0;align-items:flex-start}
+  .timeline .dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:2px solid var(--line);margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff}
+  .timeline li.done .dot{background:var(--accent);border-color:var(--accent)}
+  .timeline li.now .dot{border-color:var(--accent)}
+  .timeline li.todo{color:var(--muted)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;padding:8px 0}
+  .check input{margin-top:3px;accent-color:var(--accent);width:17px;height:17px;flex-shrink:0}
+  .bubble{max-width:80%;padding:9px 12px;border-radius:16px;font-size:14.5px;line-height:1.4;margin:6px 0}
+  .bubble.me{background:var(--accent);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .bubble.them{background:#fff;border:.5px solid var(--line);border-bottom-left-radius:5px}
+  .meta{font-size:11px;color:var(--muted)}
+  .avatar{width:44px;height:44px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0}
+  .cover{height:120px;border-radius:var(--radius);background:linear-gradient(135deg,#8a4868,#6b344f);position:relative;margin-bottom:38px}
+  .cover .avatar{position:absolute;left:16px;bottom:-30px;width:64px;height:64px;border:3px solid #fff;font-size:22px;border-radius:14px}
+  .product{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:.5px solid var(--line)}
+  .product:last-child{border-bottom:0}
+  .product .ph{width:58px;flex-shrink:0}
+  .tip{flex:1;text-align:center}
+  .pin{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .sms{background:#fff;border-radius:18px;padding:12px 14px;font-size:14.5px;line-height:1.45;border:.5px solid var(--line)}
+  .sms a{color:var(--info)}
+  .footer-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:14px;line-height:1.5}
+  .stars{color:#C59A2E;letter-spacing:1px}
+  .social{display:flex;gap:8px}
+  .social a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none}
+  .social a:hover{background:rgba(122,62,93,.16)}
+  .social span{font-size:13px;width:18px;height:18px;border-radius:5px;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+  /* Signed-in customer: app bar, account, toggles */
+  .appbar{display:flex;align-items:center;justify-content:space-between;margin:-4px 0 12px;min-height:40px}
+  .appbar .back{background:none;border:0;font:inherit;font-size:15px;color:var(--accent);cursor:pointer;padding:8px 0}
+  .appbar .brand{font-weight:700;font-size:16px;color:var(--accent);letter-spacing:-.2px}
+  .me-btn{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent);border:0;font:inherit;font-weight:700;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .me-btn:hover{background:rgba(122,62,93,.18)}
+  .olist{background:var(--card);border-radius:var(--radius);border:.5px solid var(--line);margin-bottom:12px;overflow:hidden}
+  .orow{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:.5px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}
+  .orow:last-child{border-bottom:0}
+  .orow:hover{background:#FAF8F9}
+  .orow .ph{width:46px;flex-shrink:0}
+  .orow .chev{color:#C4C4C7;font-size:18px}
+  .sect{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:18px 4px 7px}
+  .action{border-left:0;background:linear-gradient(0deg,var(--card),var(--card))}
+  .kv{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-bottom:.5px solid var(--line);font-size:15px}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--muted)}
+  .kv b{font-weight:500;text-align:right;word-break:break-all}
+  .switch{width:46px;height:28px;border-radius:99px;background:#D7D5DA;position:relative;flex-shrink:0;cursor:pointer;border:0}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+  .switch.on{background:var(--success)} .switch.on::after{left:21px}
+  .tline{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:.5px solid var(--line);font-size:15px}
+  .tline:last-child{border-bottom:0}
+  .tline div{flex:1}
+  .danger,.btn.ghost.danger{color:var(--danger)}
+  @media (max-width:760px){.rail{display:none}.stage{padding:0}.phone{border:0;border-radius:0;width:100%;box-shadow:none}.mobile-nav{display:block!important}}
+  .mobile-nav{display:none;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav class="rail" aria-label="Prototype screens">
+  <h1>Crumbook customer web</h1>
+  <p>Clickable prototype of every customer task in the MVP. Customers open these pages from the baker's link — no app install. Buttons inside each screen move through the flow.</p>
+  <h2>Signed in</h2>
+  <button data-go="home">Crumbook home and sign in <span class="req">New</span></button>
+  <button data-go="code">Sign-in code <span class="req">C-05</span></button>
+  <button data-go="myorders">My orders (landing page) <span class="req">New</span></button>
+  <button data-go="account">My account: name, email, phone <span class="req">New</span></button>
+  <button data-go="editme">Edit my details <span class="req">New</span></button>
+  <h2>Path 1 · Customer starts</h2>
+  <button data-go="shop">Bakery shop page <span class="req">C-01, B-01</span></button>
+  <button data-go="request">Request form <span class="req">C-02–04, C-16, C-20</span></button>
+  <button data-go="verify">Verify by code <span class="req">C-05</span></button>
+  <button data-go="sent">Request sent</button>
+  <h2>Path 2 · Baker starts</h2>
+  <button data-go="text">Text from baker's phone <span class="req">B-15, B-39</span></button>
+  <h2>Booking and payment</h2>
+  <button data-go="quote">Review quote and terms <span class="req">C-07, B-30</span></button>
+  <button data-go="changes">Request changes <span class="req">C-11</span></button>
+  <button data-go="pay">Pay deposit <span class="req">C-07</span></button>
+  <h2>After booking</h2>
+  <button data-go="order">Order page <span class="req">C-06, C-10</span></button>
+  <button data-go="design">Approve design <span class="req">C-08</span></button>
+  <button data-go="chat">Messages <span class="req">B-12</span></button>
+  <button data-go="balance">Pay balance and tip <span class="req">C-09, C-17</span></button>
+  <button data-go="receipts">Receipts <span class="req">C-19</span></button>
+</nav>
+
+<main class="stage">
+  <div class="phone">
+    <div class="mobile-nav">
+      <select id="mnav" aria-label="Choose screen"></select>
+    </div>
+    <div class="browserbar"><span class="lock">🔒</span> <span id="url">crumbook.app/cake-flavors-by-indira</span></div>
+
+
+    <!-- SIGNED IN: Crumbook home / sign in -->
+    <section class="screen" id="home" data-url="crumbook.app">
+      <div class="appbar"><span class="brand">Crumbook</span><span></span></div>
+      <div style="text-align:center;padding:26px 6px 8px">
+        <div class="avatar" style="margin:0 auto 14px;width:60px;height:60px;border-radius:16px;font-size:26px">🎂</div>
+        <div class="title">Find your orders</div>
+        <p class="sub">See every order you've placed with Crumbook bakers: quotes, designs, payments and pickups.</p>
+      </div>
+      <div class="card">
+        <label class="field" for="si-email" style="margin-top:0">Email you used to order</label>
+        <input id="si-email" type="email" value="dan.w@example.com" autocomplete="email">
+        <div style="margin-top:14px"><button class="btn primary" data-go="code">Email me a code</button></div>
+      </div>
+      <p class="footer-note">No password. We email a 6-digit code each time you sign in on a new device.</p>
+      <div class="card" style="margin-top:18px;text-align:center">
+        <b style="font-size:15px">Are you a baker?</b>
+        <p class="sub" style="margin:4px 0 10px">Take orders, deposits and pickups with the Crumbook app for iPhone.</p>
+        <button class="btn secondary">Get the app</button>
+      </div>
+    </section>
+
+    <!-- SIGNED IN: code -->
+    <section class="screen" id="code" data-url="crumbook.app/signin">
+      <div class="appbar"><button class="back" data-go="home">‹ Back</button><span></span></div>
+      <div style="text-align:center;padding:24px 10px 10px">
+        <div class="avatar" style="margin:0 auto 14px;width:56px;height:56px;border-radius:16px">✓</div>
+        <div class="title">Check your email</div>
+        <p class="sub">We sent a 6-digit code to dan.w@example.com.</p>
+      </div>
+      <div class="card">
+        <input type="text" inputmode="numeric" value="7 3 0 5 4 2" aria-label="6-digit code" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
+        <label class="check" style="margin-top:6px"><input type="checkbox" checked> Keep me signed in on this device</label>
+        <button class="btn primary" data-go="myorders">Sign in</button>
+        <button class="btn ghost">Resend code</button>
+      </div>
+    </section>
+
+    <!-- SIGNED IN: My orders (landing page) -->
+    <section class="screen" id="myorders" data-url="crumbook.app/me">
+      <div class="appbar"><span class="brand">Crumbook</span><button class="me-btn" data-go="account" aria-label="My account">DW</button></div>
+      <div class="title">Hi, Dan</div>
+      <p class="sub">2 orders need you.</p>
+
+      <div class="sect">Your bakeries</div>
+      <div class="olist">
+        <button class="orow" data-go="shop"><div class="avatar" style="width:40px;height:40px;font-size:14px">CF</div><div style="flex:1"><b style="font-size:15px">Cake Flavors by Indira</b><p class="sub">Prosper, TX · 3 orders</p></div><span style="color:var(--accent);font-size:14px;font-weight:600">New Order</span></button>
+      </div>
+
+      <div class="sect">Needs your action</div>
+      <div class="olist">
+        <button class="orow" data-go="quote"><div class="ph" style="background:linear-gradient(135deg,#efe7f6,#d9c8e9)">🍭</div><div style="flex:1"><b style="font-size:15px">Review your quote</b><p class="sub">3 dozen cake pops · Sat, Dec 12<br>Cake Flavors by Indira · expires in 2 days</p></div><span class="pill warning">Quote</span></button>
+        <button class="orow" data-go="design"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Approve your design</b><p class="sub">Order #1036 · Thu, Dec 10<br>Cake Flavors by Indira</p></div><span class="pill info">Design</span></button>
+      </div>
+
+      <div class="sect">Upcoming</div>
+      <div class="olist">
+        <button class="orow" data-go="order"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub">#1036 · Delivery Thu, Dec 10, 12:00 PM<br>$172.50 balance due before delivery</p></div><span class="chev">›</span></button>
+        <button class="orow" data-go="sent"><div class="ph" style="background:linear-gradient(135deg,#f7ece2,#ead4bf)">🧁</div><div style="flex:1"><b style="font-size:15px">2 dozen cupcakes</b><p class="sub">#1042 · Pickup Sat, Jan 9<br>Waiting for Indira's quote</p></div><span class="pill">Requested</span></button>
+      </div>
+
+      <div class="sect">Past orders</div>
+      <div class="olist">
+        <button class="orow" data-go="receipts"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Birthday cake</b><p class="sub">#1021 · Picked up Oct 30 · $95.00</p></div><span class="pill success">Done</span></button>
+      </div>
+
+    </section>
+
+    <!-- SIGNED IN: Account -->
+    <section class="screen" id="account" data-url="crumbook.app/me/account">
+      <div class="appbar"><button class="back" data-go="myorders">‹ My orders</button><span></span></div>
+      <div style="display:flex;align-items:center;gap:14px;margin:6px 0 16px">
+        <div class="me-btn" style="width:56px;height:56px;font-size:19px;cursor:default">DW</div>
+        <div><div class="title" style="margin:0">Dan Whitaker</div><p class="sub">Customer since Oct 2026 · 3 orders</p></div>
+      </div>
+
+      <div class="sect" style="display:flex;justify-content:space-between;align-items:center">My details <button class="btn ghost" style="width:auto;padding:0;font-size:14px;text-transform:none;letter-spacing:0" data-go="editme">Edit</button></div>
+      <div class="olist">
+        <div class="kv"><span>Name</span><b>Dan Whitaker</b></div>
+        <div class="kv"><span>Email</span><b>dan.w@example.com</b></div>
+        <div class="kv"><span>Phone</span><b>(214) 555-0187</b></div>
+      </div>
+      <p class="footer-note" style="text-align:left;margin:-4px 4px 0">Your bakers see these details on your orders. You sign in with your email.</p>
+
+      <div class="sect">Email from bakeries</div>
+      <div class="olist">
+        <div class="tline"><div><b style="font-weight:500">Order updates</b><p class="sub">Quotes, payments, reminders and pickup</p></div><span class="meta">Always on</span></div>
+        <div class="tline"><div><b style="font-weight:500">Cake Flavors by Indira news</b><p class="sub">Holiday menus and open dates</p></div><button class="switch on" aria-label="Announcements from Cake Flavors by Indira" aria-pressed="true"></button></div>
+      </div>
+
+      <div class="olist">
+        <button class="orow" data-go="receipts"><div style="flex:1;font-size:15px">Receipts</div><span class="chev">›</span></button>
+        <button class="orow" data-go="home"><div style="flex:1;font-size:15px;color:var(--accent);font-weight:600">Sign out</div></button>
+      </div>
+      <button class="btn ghost danger" style="font-size:14px">Delete my account</button>
+      <p class="footer-note">Deleting removes your sign-in and contact details. Bakers keep the order records they need for taxes.</p>
+    </section>
+
+    <!-- SIGNED IN: Edit details -->
+    <section class="screen" id="editme" data-url="crumbook.app/me/account/edit">
+      <div class="appbar"><button class="back" data-go="account">Cancel</button><b>Edit my details</b><button class="back" data-go="account" style="font-weight:600">Save</button></div>
+      <div class="card">
+        <label class="field" for="ed-name" style="margin-top:0">Full name</label>
+        <input id="ed-name" type="text" value="Dan Whitaker" autocomplete="name">
+        <label class="field" for="ed-phone">Mobile number</label>
+        <input id="ed-phone" type="tel" value="(214) 555-0187" autocomplete="tel">
+        <label class="field" for="ed-email">Email</label>
+        <input id="ed-email" type="email" value="dan.w@example.com" autocomplete="email">
+        <p class="sub" style="font-size:12.5px;margin-top:8px">If you change your email, we send a code to the new address to confirm it. You'll sign in with the new email after that.</p>
+      </div>
+      <p class="footer-note">Changes show on your open orders right away, so your baker can reach you.</p>
+    </section>
+
+    <!-- 1. SHOP PAGE -->
+    <section class="screen" id="shop" data-url="crumbook.app/cake-flavors-by-indira">
+      <div class="appbar" style="margin-bottom:8px"><span></span><button class="back" data-go="home" style="font-weight:600">My orders</button></div>
+      <div class="cover"><div class="avatar">CF</div></div>
+      <div class="title">Cake Flavors by Indira</div>
+      <p class="sub">Custom celebration cakes, cake pops and cupcakes, baked to order in Prosper, TX.</p>
+      <p class="sub" style="margin-top:6px"><span class="stars">★★★★★</span> 4.9 · 38 reviews</p>
+      <div style="margin:16px 0"><button class="btn primary" data-go="request">Request a cake</button></div>
+      <div class="card">
+        <div class="h">What I make</div>
+        <div class="product"><div class="ph" style="background:linear-gradient(135deg,#f4e4ea,#e3c6d3)">🎂</div><div style="flex:1"><b style="font-size:15px">Custom celebration cake</b><p class="sub">From $65 · 1–3 tiers · Book 10 days ahead</p></div></div>
+        <div class="product"><div class="ph" style="background:linear-gradient(135deg,#efe7f6,#d9c8e9)">🍭</div><div style="flex:1"><b style="font-size:15px">Cake pops</b><p class="sub">From $36 a dozen · Book 5 days ahead</p></div></div>
+        <div class="product"><div class="ph" style="background:linear-gradient(135deg,#f7ece2,#ead4bf)">🧁</div><div style="flex:1"><b style="font-size:15px">Cupcakes</b><p class="sub">From $3.50 each · 6 minimum · Book 5 days ahead</p></div></div>
+      </div>
+      <div class="card">
+        <div class="h">Recent work</div>
+        <div class="grid3">
+          <div class="ph" style="background:linear-gradient(135deg,#f3dfe7,#dcb7c7)">🎂</div>
+          <div class="ph" style="background:linear-gradient(135deg,#e5eef6,#c4d6e8)">🧁</div>
+          <div class="ph" style="background:linear-gradient(135deg,#f6efe2,#e6d3b3)">🎂</div>
+        </div>
+        <p class="sub" style="margin:14px 0 8px">See more of my latest cakes:</p>
+        <div class="social">
+          <a href="https://instagram.com/cakeflavorsbyindira" target="_blank" rel="noopener"><span>◎</span>Instagram</a>
+          <a href="https://facebook.com/cakeflavorsbyindira" target="_blank" rel="noopener"><span>f</span>Facebook</a>
+          <a href="https://youtube.com/@cakeflavorsbyindira" target="_blank" rel="noopener"><span>▶</span>YouTube</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h">Good to know</div>
+        <p class="sub">Pickup in Prosper, TX · Delivery within 10 miles for $15 · 50% deposit books your date · Our kitchen handles wheat, eggs, milk, soy and nuts.</p>
+        <p class="sub" style="margin-top:8px">Questions? (469) 555-0100 · hello@cakeflavors.example</p>
+      </div>
+      <button class="btn ghost" data-go="order">Already ordered? Open your order</button>
+      <p class="footer-note">Powered by Crumbook</p>
+    </section>
+
+    <!-- 2. REQUEST FORM -->
+    <section class="screen" id="request" data-url="crumbook.app/cake-flavors-by-indira/request">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="shop">‹ Back</button>
+      <div class="title">Request a cake</div>
+      <p class="sub">Tell me what you have in mind. I'll reply with a quote within 24 hours.</p>
+
+      <div class="card" style="margin-top:14px">
+        <div class="h">What would you like?</div>
+        <div class="chips" data-single>
+          <div class="chip on">Custom cake</div><div class="chip">Cake pops</div><div class="chip">Cupcakes</div>
+        </div>
+        <label class="field">How many guests?</label>
+        <input type="number" id="guests" value="20" min="1">
+        <p class="sub" id="suggest" style="margin-top:8px;color:var(--accent)">Suggested: 8″ two-tier (serves about 24)</p>
+        <label class="field">Size</label>
+        <div class="chips" data-single id="sizes">
+          <div class="chip">6″<small>8–10 servings</small></div><div class="chip on">8″<small>16–20 servings</small></div><div class="chip">10″<small>28–35 servings</small></div>
+        </div>
+        <label class="field">Tiers</label>
+        <div class="chips" data-single><div class="chip">1 tier</div><div class="chip on">2 tiers</div><div class="chip">3 tiers</div></div>
+        <label class="field">Flavor</label>
+        <select><option>Vanilla bean</option><option selected>Chocolate fudge</option><option>Red velvet</option><option>Lemon raspberry (+$10)</option></select>
+        <label class="field">Frosting</label>
+        <select><option>Buttercream</option><option>Cream cheese</option><option>Fondant finish (+$35)</option></select>
+        <label class="field">Inscription (optional)</label>
+        <input type="text" placeholder="Happy 40th, Sam!">
+      </div>
+
+      <div class="card">
+        <div class="h">Inspiration photos</div>
+        <p class="sub">Up to 10. Add a note to each one.</p>
+        <div class="grid3" style="margin-top:10px">
+          <div><div class="ph" style="background:linear-gradient(135deg,#e5eaf4,#c2cde3)">🖼</div><input type="text" value="This shape" style="margin-top:6px;font-size:12px;padding:7px"></div>
+          <div><div class="ph" style="background:linear-gradient(135deg,#f6edda,#e6d09f)">🖼</div><input type="text" value="Gold drip" style="margin-top:6px;font-size:12px;padding:7px"></div>
+          <div><div class="ph" style="border:1.5px dashed var(--line);background:#fff;font-size:26px;color:var(--accent)">+</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h">When</div>
+        <div class="row" style="padding-top:0"><b style="font-size:14px">December 2026</b><span class="meta">Crossed-out days are full</span></div>
+        <div class="cal" id="cal"></div>
+        <label class="field">Pickup or delivery</label>
+        <div class="seg" id="fulfil"><button class="on">Pickup</button><button>Delivery (+$15)</button></div>
+        <div id="addr" style="display:none"><label class="field">Delivery address</label><input type="text" placeholder="Street, city, ZIP"></div>
+        <label class="field">Time</label>
+        <div class="chips" data-single>
+          <div class="chip">9:00 AM</div><div class="chip off">9:30 AM</div><div class="chip on">10:00 AM</div><div class="chip">10:30 AM</div><div class="chip off">11:00 AM</div><div class="chip">11:30 AM</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="h">A few questions</div>
+        <label class="field">What is the occasion? *</label>
+        <select><option>Birthday</option><option>Baby shower</option><option>Wedding</option><option>Graduation</option><option>Other</option></select>
+        <label class="field">Will the cake travel more than 30 minutes?</label>
+        <div class="seg"><button>Yes</button><button class="on">No</button></div>
+        <label class="field">Allergies we should know about</label>
+        <input type="text" placeholder="e.g. tree nuts">
+        <label class="field">Anything else?</label>
+        <textarea placeholder="Colors, theme, details…">Navy and gold, simple and elegant.</textarea>
+      </div>
+
+      <div class="card">
+        <div class="h">Your contact</div>
+        <label class="field">Name</label><input type="text" value="Dan Whitaker">
+        <label class="field">Mobile number</label><input type="tel" value="(214) 555-0187">
+        <label class="field">Email</label><input type="email" value="dan.w@example.com">
+        <label class="check"><input type="checkbox"> Send me news and open dates from Cake Flavors by Indira (email, optional)</label>
+      </div>
+      <button class="btn primary" data-go="verify">Send request</button>
+      <p class="footer-note">This is a request, not a booking. Your date is held once you pay the deposit.</p>
+    </section>
+
+    <!-- 3. VERIFY -->
+    <section class="screen" id="verify" data-url="crumbook.app/verify">
+      <div style="text-align:center;padding:40px 10px 10px">
+        <div class="avatar" style="margin:0 auto 14px;width:56px;height:56px;border-radius:16px">✓</div>
+        <div class="title">Check your email</div>
+        <p class="sub">We emailed a 6-digit code to dan.w@example.com.<br>It keeps your order private.</p>
+      </div>
+      <div class="card">
+        <input type="text" inputmode="numeric" value="4 8 2 9 1 6" style="text-align:center;font-size:26px;letter-spacing:6px;font-weight:600">
+        <div style="margin-top:14px"><button class="btn primary" data-go="sent">Verify</button></div>
+        <button class="btn ghost">Resend code</button>
+      </div>
+      <p class="footer-note">No password needed. Next time, the same email opens all your orders.</p>
+    </section>
+
+    <!-- 4. SENT -->
+    <section class="screen" id="sent" data-url="crumbook.app/o/x7k2p9">
+      <div style="text-align:center;padding:40px 10px 10px">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(46,125,91,.12);color:var(--success);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px">✓</div>
+        <div class="title">Request sent</div>
+        <p class="sub">Indira usually replies within 24 hours. We'll email you when your quote is ready.</p>
+      </div>
+      <div class="card">
+        <div class="row"><span>Request</span><span>#1042</span></div>
+        <div class="row"><span>Cake</span><span>8″ two-tier, chocolate fudge</span></div>
+        <div class="row"><span>Pickup</span><span>Thu, Dec 17 · 10:00 AM</span></div>
+      </div>
+      <button class="btn secondary" data-go="order">View my order page</button>
+      <p class="footer-note">Save this page: crumbook.app/o/x7k2p9</p>
+    </section>
+
+    <!-- 5. TEXT FROM BAKER (path 2) -->
+    <section class="screen" id="text" data-url="Messages">
+      <p class="meta" style="text-align:center;margin:10px 0">Text from Indira's phone · Today 2:14 PM</p>
+      <div class="sms">
+        Hi Dan, this is Cake Flavors by Indira. Here's the order we discussed: 3 dozen cake pops for Sat, Dec 12. Review the details, ask for changes or confirm and pay your deposit here:<br>
+        <a href="#" data-go="quote">crumbook.app/o/k3m8q1</a>
+      </div>
+      <p class="footer-note">When a baker enters an order from a DM or call, the customer gets an email with the link, and the baker can text the same link from their own phone with one tap. Opening the link asks for a 6-digit email code, then shows the quote.</p>
+      <button class="btn primary" style="margin-top:12px" data-go="quote">Open the link</button>
+    </section>
+
+    <!-- 6. QUOTE + TERMS -->
+    <section class="screen" id="quote" data-url="crumbook.app/o/k3m8q1">
+      <div style="display:flex;gap:12px;align-items:center;margin:4px 0 14px">
+        <div class="avatar">CF</div>
+        <div style="flex:1"><b>Cake Flavors by Indira</b><p class="sub">Quote #1040 for Jordan Ellis</p></div>
+        <span class="pill">Quote</span>
+      </div>
+      <div class="card">
+        <div class="h">Your order</div>
+        <div class="row"><span>Cake pops, 3 dozen (birthday cake, pastel)</span><span>$108.00</span></div>
+        <div class="row"><span>Individually bagged</span><span>$18.00</span></div>
+        <div class="divider"></div>
+        <div class="row total"><span>Total</span><span>$126.00</span></div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Pickup</span><span>Sat, Dec 12 · 10:00 AM</span></div>
+        <div class="row"><span>Deposit to book (50%)</span><b>$63.00</b></div>
+        <div class="row"><span>Balance due</span><span>Thu, Dec 10</span></div>
+        <p class="sub" style="margin-top:6px;color:var(--warning)">This quote expires in 41 hours.</p>
+      </div>
+      <div class="card">
+        <div class="h">Terms</div>
+        <label class="check"><input type="checkbox" checked> <span><b>Deposit and cancellation.</b> Deposits are non-refundable within 7 days of pickup. Earlier cancellations receive a 50% deposit refund.</span></label>
+        <label class="check"><input type="checkbox" checked> <span><b>Pickup.</b> Please arrive within your pickup window. Cakes are your responsibility once picked up.</span></label>
+        <label class="check"><input type="checkbox" checked> <span><b>Allergens.</b> This kitchen handles wheat, eggs, milk, soy and nuts.</span></label>
+        <label class="check"><input type="checkbox"> <span><b>Design likeness.</b> Each order is handmade. Inspiration photos guide the design; an exact copy isn't guaranteed.</span></label>
+        <label class="field">Type your full name to sign</label>
+        <input type="text" placeholder="Jordan Ellis">
+      </div>
+      <button class="btn primary" data-go="pay">Accept and pay $63.00 deposit</button>
+      <button class="btn secondary" data-go="changes">Request changes</button>
+    </section>
+
+    <!-- 7. REQUEST CHANGES -->
+    <section class="screen" id="changes" data-url="crumbook.app/o/k3m8q1/changes">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="quote">‹ Back to quote</button>
+      <div class="title">Request changes</div>
+      <p class="sub">Changes to size, flavor, quantity or date go to Indira, who'll send an updated quote.</p>
+      <div class="card" style="margin-top:14px">
+        <label class="field" style="margin-top:0">What would you like to change?</label>
+        <textarea>Could we do 4 dozen instead of 3, and keep the pastel colors?</textarea>
+        <label class="field">Add a photo (optional)</label>
+        <div class="grid3"><div class="ph" style="border:1.5px dashed var(--line);background:#fff;color:var(--accent)">+</div></div>
+      </div>
+      <div class="card">
+        <div class="h">You can update these yourself</div>
+        <label class="field" style="margin-top:0">Allergies</label><input type="text" value="None">
+        <label class="field">Mobile number</label><input type="tel" value="(469) 555-0175">
+      </div>
+      <button class="btn primary" data-go="order">Send to Indira</button>
+    </section>
+
+    <!-- 8. PAY DEPOSIT -->
+    <section class="screen" id="pay" data-url="crumbook.app/o/k3m8q1/pay">
+      <div class="title">Pay deposit</div>
+      <p class="sub">Books Sat, Dec 12 at 10:00 AM with Cake Flavors by Indira.</p>
+      <div class="card" style="margin-top:14px">
+        <div class="row total"><span>Deposit</span><span>$63.00</span></div>
+        <div class="row"><span>Balance later</span><span>$63.00 by Thu, Dec 10</span></div>
+      </div>
+      <div class="seg" id="paymode" style="margin-bottom:12px"><button class="on">Card or Apple Pay</button><button>Zelle / Venmo</button></div>
+      <div id="paycard">
+        <button class="btn" style="background:#000;color:#fff">Pay with Apple Pay</button>
+        <div class="card" style="margin-top:12px">
+          <label class="field" style="margin-top:0">Card number</label><input type="text" placeholder="1234 1234 1234 1234">
+          <div style="display:flex;gap:10px"><div style="flex:1"><label class="field">Expiry</label><input type="text" placeholder="MM / YY"></div><div style="flex:1"><label class="field">CVC</label><input type="text" placeholder="123"></div></div>
+          <label class="field">ZIP</label><input type="text" placeholder="75078">
+        </div>
+        <button class="btn primary" data-go="order">Pay $63.00</button>
+        <p class="footer-note">🔒 Secure payment processed by Stripe. Crumbook never sees your card number.</p>
+      </div>
+      <div id="payoffline" style="display:none">
+        <div class="card">
+          <div class="row"><span>Zelle</span><b>cakeflavors@example.com</b></div>
+          <div class="row"><span>Venmo</span><b>@cakeflavorsbyindira</b></div>
+          <p class="sub" style="margin-top:8px">Include “Order 1040” in the note. Your date is held once Indira confirms the payment.</p>
+        </div>
+        <button class="btn primary" data-go="order">I've sent $63.00</button>
+      </div>
+    </section>
+
+    <!-- 9. ORDER PAGE -->
+    <section class="screen" id="order" data-url="crumbook.app/o/m4t2v7">
+      <div style="display:flex;gap:12px;align-items:center;margin:4px 0 12px">
+        <div class="avatar">CF</div>
+        <div style="flex:1"><b>Order #1036</b><p class="sub">Cake Flavors by Indira</p></div>
+        <span class="pill info">Booked</span>
+      </div>
+      <div class="card">
+        <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        <ul class="timeline">
+          <li class="done"><span class="dot">✓</span><span>Request sent <span class="meta">· Nov 28</span></span></li>
+          <li class="done"><span class="dot">✓</span><span>Quote accepted <span class="meta">· Nov 29</span></span></li>
+          <li class="done"><span class="dot">✓</span><span>Deposit paid <span class="meta">· Nov 30</span></span></li>
+          <li class="now"><span class="dot"></span><span><b>Approve your design</b><br><span class="meta">Indira shared a sketch</span></span></li>
+          <li class="todo"><span class="dot"></span><span>Baking</span></li>
+          <li class="todo"><span class="dot"></span><span>Ready</span></li>
+          <li class="todo"><span class="dot"></span><span>Delivered</span></li>
+        </ul>
+        <button class="btn primary" style="margin-top:8px" data-go="design">Review the design</button>
+      </div>
+      <div class="card">
+        <div class="h">Delivery</div>
+        <div class="row"><span>When</span><span>Thu, Dec 10 · 12:00 PM</span></div>
+        <div class="row"><span>Where</span><span>1450 Frontier Pkwy, Prosper</span></div>
+        <p class="sub" style="margin-top:4px">Delivery notes from Indira: someone must be home to receive the cake. Questions? (469) 555-0100</p>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn secondary" style="font-size:13.5px;padding:10px">Add to Apple Calendar</button>
+          <button class="btn secondary" style="font-size:13.5px;padding:10px;margin-top:0">Add to Google</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="h">Your cake</div>
+        <div class="row"><span>Custom cake</span><span>10″, 3 tiers, vanilla bean, fondant</span></div>
+        <div class="row"><span>Inscription</span><span>“Congratulations Ana &amp; Luis”</span></div>
+        <div class="row"><span>Allergies</span><span>None</span></div>
+      </div>
+      <div class="card">
+        <div class="h">Payments</div>
+        <div class="row"><span>Total</span><span>$345.00</span></div>
+        <div class="row"><span>Paid</span><span>$172.50</span></div>
+        <div class="row total"><span>Balance due Dec 8</span><span>$172.50</span></div>
+        <button class="btn secondary" style="margin-top:8px" data-go="balance">Pay balance</button>
+        <button class="btn ghost" data-go="receipts">Receipts</button>
+      </div>
+      <div class="card" data-go="chat" style="cursor:pointer">
+        <div class="row" style="padding:0"><b style="color:var(--ink)">Messages</b><span class="pill">1 new</span></div>
+        <p class="sub" style="margin-top:6px">Indira: Here's the sketch. Let me know if you'd like the roses on the left side instead.</p>
+      </div>
+    </section>
+
+    <!-- 10. DESIGN APPROVAL -->
+    <section class="screen" id="design" data-url="crumbook.app/o/m4t2v7/design">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="order">‹ Order #1036</button>
+      <div class="title">Approve your design</div>
+      <p class="sub">Tap the image to pin a comment, or approve it as is.</p>
+      <div class="card" style="margin-top:14px;padding:12px">
+        <div style="position:relative">
+          <div class="ph" style="background:linear-gradient(135deg,#f6eef2,#e2c5d3);font-size:60px">🎂</div>
+          <div class="pin" style="left:62%;top:44%">1</div>
+        </div>
+        <div class="row" style="margin-top:8px"><span>Sketch v1 · Cascading roses</span><span class="meta">Shared Dec 4</span></div>
+        <div style="background:var(--bg);border-radius:10px;padding:10px;font-size:13.5px;margin-top:6px"><b style="color:var(--accent)">1</b> Could we add a little gold leaf on the middle tier?</div>
+      </div>
+      <div class="card">
+        <div class="h">Your inspiration</div>
+        <div class="grid3"><div class="ph" style="background:linear-gradient(135deg,#f6efe2,#e9d6b6)">🖼</div><div class="ph" style="background:linear-gradient(135deg,#efe9f3,#d6c8e0)">🖼</div></div>
+      </div>
+      <button class="btn primary" data-go="order">Approve design</button>
+      <button class="btn secondary" data-go="chat">Send comments to Indira</button>
+      <p class="footer-note">After you approve, design changes need the baker's OK. Changes lock 72 hours before delivery.</p>
+    </section>
+
+    <!-- 11. CHAT -->
+    <section class="screen" id="chat" data-url="crumbook.app/o/m4t2v7/messages">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="order">‹ Order #1036</button>
+      <p class="meta" style="text-align:center">Messages about this order only</p>
+      <div class="bubble them">Here's the sketch. Let me know if you'd like the roses on the left side instead.<div class="meta">Indira · 10:02 AM</div></div>
+      <div class="bubble me">Love it! Could we add a little gold leaf on the middle tier?<div class="meta" style="color:rgba(255,255,255,.75)">12:14 PM</div></div>
+      <div class="bubble them">Absolutely, that's no extra charge. I'll update the sketch tonight.<div class="meta">Indira · 12:40 PM</div></div>
+      <div style="display:flex;gap:8px;margin-top:16px;align-items:center">
+        <button class="btn secondary" style="width:46px;padding:11px">📷</button>
+        <input type="text" placeholder="Message" style="flex:1">
+        <button class="btn primary" style="width:auto;padding:12px 16px">Send</button>
+      </div>
+      <p class="footer-note">You'll get an email when Indira replies.</p>
+    </section>
+
+    <!-- 12. BALANCE + TIP -->
+    <section class="screen" id="balance" data-url="crumbook.app/o/m4t2v7/pay">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="order">‹ Order #1036</button>
+      <div class="title">Pay balance</div>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><span>Balance</span><span>$172.50</span></div>
+        <div class="row"><span>Tip</span><span id="tipamt">$0.00</span></div>
+        <div class="divider"></div>
+        <div class="row total"><span>Total today</span><span id="paytotal">$172.50</span></div>
+      </div>
+      <div class="card">
+        <div class="h">Add a tip? <span class="meta" style="font-weight:400">Optional · 100% goes to Indira</span></div>
+        <div class="chips" data-single id="tips">
+          <div class="chip tip on" data-tip="0">No tip</div>
+          <div class="chip tip" data-tip="10">10%</div>
+          <div class="chip tip" data-tip="15">15%</div>
+          <div class="chip tip" data-tip="20">20%</div>
+        </div>
+      </div>
+      <button class="btn" style="background:#000;color:#fff">Pay with Apple Pay</button>
+      <button class="btn primary" data-go="receipts">Pay by card</button>
+      <button class="btn ghost">Pay at pickup instead</button>
+    </section>
+
+    <!-- 13. RECEIPTS -->
+    <section class="screen" id="receipts" data-url="crumbook.app/o/m4t2v7/receipts">
+      <button class="btn ghost" style="width:auto;padding:0 0 8px" data-go="order">‹ Order #1036</button>
+      <div class="title">Receipts</div>
+      <div class="card" style="margin-top:12px">
+        <div class="row"><span>Deposit · Zelle<br><span class="meta">Nov 30 · R-2001</span></span><b>$172.50</b></div>
+        <div style="display:flex;gap:8px;margin:6px 0 10px"><button class="btn secondary" style="font-size:13px;padding:8px">Download PDF</button><button class="btn secondary" style="font-size:13px;padding:8px;margin-top:0">Email me</button></div>
+        <div class="divider"></div>
+        <div class="row"><span>Balance · Card<br><span class="meta">Dec 8 · R-2014</span></span><b>$172.50</b></div>
+        <div style="display:flex;gap:8px;margin-top:6px"><button class="btn secondary" style="font-size:13px;padding:8px">Download PDF</button><button class="btn secondary" style="font-size:13px;padding:8px;margin-top:0">Email me</button></div>
+      </div>
+      <div class="card">
+        <div class="row"><span>Quote #1036</span><button class="btn ghost" style="width:auto;padding:0;font-size:14px">View</button></div>
+        <div class="row"><span>Invoice #1036</span><button class="btn ghost" style="width:auto;padding:0;font-size:14px">View</button></div>
+      </div>
+      <p class="footer-note">Receipts are also sent by email for every payment, including cash, Zelle and Venmo.</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  const screens=[...document.querySelectorAll('.screen')];
+  const railBtns=[...document.querySelectorAll('.rail button[data-go]')];
+  const mnav=document.getElementById('mnav');
+  railBtns.forEach(b=>{const o=document.createElement('option');o.value=b.dataset.go;o.textContent=b.childNodes[0].textContent.trim();mnav.appendChild(o)});
+  function go(id){
+    screens.forEach(s=>s.classList.toggle('active',s.id===id));
+    railBtns.forEach(b=>b.classList.toggle('active',b.dataset.go===id));
+    const s=document.getElementById(id);
+    document.getElementById('url').textContent=s.dataset.url||'';
+    s.scrollTop=0; mnav.value=id;
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('[data-go]'); if(t){e.preventDefault();go(t.dataset.go);return}
+    const chip=e.target.closest('.chip');
+    if(chip && !chip.classList.contains('off')){
+      const group=chip.parentElement;
+      if(group.hasAttribute('data-single')) group.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+      chip.classList.add('on');
+      if(chip.dataset.tip!==undefined){
+        const bal=172.50, tip=bal*Number(chip.dataset.tip)/100;
+        document.getElementById('tipamt').textContent='$'+tip.toFixed(2);
+        document.getElementById('paytotal').textContent='$'+(bal+tip).toFixed(2);
+      }
+    }
+    const seg=e.target.closest('.seg button');
+    if(seg){
+      seg.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));seg.classList.add('on');
+      if(seg.parentElement.id==='fulfil') document.getElementById('addr').style.display=seg.textContent.startsWith('Delivery')?'block':'none';
+      if(seg.parentElement.id==='paymode'){
+        const card=seg.textContent.startsWith('Card');
+        document.getElementById('paycard').style.display=card?'block':'none';
+        document.getElementById('payoffline').style.display=card?'none':'block';
+      }
+    }
+  });
+  mnav.addEventListener('change',()=>go(mnav.value));
+
+  // Servings guide (C-20)
+  const guests=document.getElementById('guests'), suggest=document.getElementById('suggest');
+  function guide(){
+    const g=Number(guests.value)||0; let s;
+    if(g<=10) s='6″ one-tier (serves about 10)';
+    else if(g<=20) s='8″ one-tier (serves about 20)';
+    else if(g<=30) s='8″ two-tier (serves about 30)';
+    else if(g<=45) s='10″ two-tier (serves about 45)';
+    else s='10″ three-tier (serves about 70), or add cupcakes';
+    suggest.textContent='Suggested: '+s;
+  }
+  guests.addEventListener('input',guide); guide();
+
+  // Availability calendar (C-04): crossed-out days are full or blocked
+  const cal=document.getElementById('cal');
+  ['S','M','T','W','T','F','S'].forEach(d=>{const e=document.createElement('div');e.className='dow';e.textContent=d;cal.appendChild(e)});
+  const start=2, days=31, full=[5,12,19,24,25,31], past=[1,2,3,4,6];
+  for(let i=0;i<start;i++){const e=document.createElement('div');e.className='d empty';cal.appendChild(e)}
+  for(let d=1;d<=days;d++){
+    const e=document.createElement('div');e.textContent=d;
+    e.className='d'+(full.includes(d)||past.includes(d)?' full':'')+(d===17?' sel':'');
+    e.addEventListener('click',()=>{if(e.classList.contains('full'))return;cal.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));e.classList.add('sel')});
+    cal.appendChild(e);
+  }
+  // Signed-in pages get a top bar: back to My orders, and the account button.
+  const signedIn=['sent','quote','changes','pay','order','design','chat','balance','receipts'];
+  signedIn.forEach(id=>{
+    const s=document.getElementById(id); if(!s) return;
+    const bar=document.createElement('div'); bar.className='appbar';
+    bar.innerHTML='<button class="back" data-go="myorders">‹ My orders</button><button class="me-btn" data-go="account" aria-label="My account">DW</button>';
+    s.prepend(bar);
+  });
+  document.querySelectorAll('.switch').forEach(sw=>sw.addEventListener('click',()=>{sw.classList.toggle('on');sw.setAttribute('aria-pressed',sw.classList.contains('on'))}));
+  go('shop');
+</script>
+</body>
+</html>

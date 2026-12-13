@@ -5,7 +5,11 @@ This package has two parts:
 | Folder | What it is | Open with |
 | --- | --- | --- |
 | `Crumbook/` | **Baker iOS app** — SwiftUI Xcode project with every MVP baker screen, working navigation and sample data | Xcode 16 or later |
+| `CustomerWebPrototype/index.html` | **Customer web screens** — clickable prototype of everything customers do from the baker's link (no app in the MVP) | Any web browser |
 | `BakerAppScreens/index.html` | **Baker app screen preview** — picture of all 31 iOS screens (12 new-baker setup, 19 daily use), so you can review the design without Xcode | Any web browser |
+
+The customer side is web-only in the MVP, so it isn't an Xcode project. Use the prototype as the design spec when building the Next.js web pages.
+
 ## Open the baker app in Xcode
 
 1. Unzip the download.
@@ -91,6 +95,24 @@ Crumbook/Crumbook/
 | New (spec pending) | Customers screen with search; each customer shows all orders, allergies, notes and marketing opt-in | Orders › 👥 (`Customers/CustomersView.swift`) |
 | New (spec pending) | Suggestions while typing a name, phone or email in New order; picking one fills in the rest and reuses the customer record | `NewOrderView.swift` |
 | New (spec pending) | Orders search covers all orders whenever there's search text, and matches email | `OrdersView.swift` |
+
+### Customer web (prototype)
+
+| Req | Screen |
+| --- | --- |
+| C-01 | Bakery shop page, with Instagram, Facebook and YouTube buttons |
+| C-02, C-03, C-04, C-16, C-20 | Request form (options, photos with notes, availability calendar, pickup/delivery, servings guide) |
+| C-05 | Verify by code |
+| C-06, C-10 | Order page (timeline, money, add to calendar) |
+| C-07, B-30 | Review quote and terms, typed signature, pay deposit |
+| C-08 | Approve design with pinned comments |
+| C-09, C-17 | Pay balance with optional tip |
+| C-11 | Request changes |
+| C-19 | Receipts |
+| B-15, B-39 | Text from the baker's phone with the order link (baker-started orders) |
+| New (spec pending) | Crumbook home: returning customers sign in with an email code to find all their orders |
+| New (spec pending) | My orders landing page: your bakeries (New Order), needs your action, upcoming, past orders |
+| New (spec pending) | My account: see name, email and phone, edit them, email preferences, sign out, delete account; account button (initials) on every signed-in page |
 
 ## What's sample-only (wire up next)
 

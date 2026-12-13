@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumbook – Baker app screens (iOS)</title>
+<style>
+  :root{
+    --accent:#7A3E5D; --soft:rgba(122,62,93,.10); --bg:#F2F2F7; --card:#fff; --ink:#1C1C1E; --muted:#6B7280; --muted2:#8E8E93;
+    --line:rgba(60,60,67,.18); --success:#2E7D5B; --warning:#B7791F; --danger:#B03A48; --info:#3B6EA8; --teal:#2F7F86; --indigo:#5A5AA6; --neutral:#6B7280;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#E9E7EA;color:var(--ink)}
+  header.page{max-width:1500px;margin:0 auto;padding:28px 24px 8px}
+  header.page h1{margin:0;font-size:24px}
+  header.page p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:820px;line-height:1.5}
+  .gallery{max-width:1500px;margin:0 auto;padding:16px 24px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:28px 22px}
+  figure{margin:0}
+  figcaption{font-size:13px;font-weight:600;margin:0 0 8px 4px}
+  figcaption span{font-weight:400;color:var(--muted);margin-left:6px;font-size:12px}
+  .phone{width:330px;height:690px;background:var(--bg);border:7px solid #1d1b1e;border-radius:40px;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 14px 36px rgba(40,20,30,.16)}
+  .status{height:34px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:6px 22px 0;font-size:12px;font-weight:600}
+  .body{flex:1;overflow:hidden;padding:0 14px}
+  .navrow{display:flex;justify-content:space-between;align-items:center;height:30px;color:var(--accent);font-size:15px}
+  .navrow b{color:var(--ink);font-size:15px}
+  .large{font-size:28px;font-weight:700;margin:2px 0 10px}
+  .tabbar{height:62px;flex-shrink:0;background:rgba(249,249,249,.94);border-top:.5px solid var(--line);display:flex;justify-content:space-around;padding-top:7px}
+  .tab{display:flex;flex-direction:column;align-items:center;font-size:10px;color:var(--muted2);gap:2px;position:relative}
+  .tab i{font-style:normal;font-size:19px;line-height:22px}
+  .tab.on{color:var(--accent)}
+  .tab .badge{position:absolute;top:-3px;right:-8px;background:#FF3B30;color:#fff;font-size:10px;border-radius:9px;padding:0 5px;line-height:16px}
+  .card{background:var(--card);border-radius:14px;border:.5px solid var(--line);padding:12px;margin-bottom:10px}
+  .group{background:var(--card);border-radius:11px;margin-bottom:14px;overflow:hidden}
+  .ghead{font-size:11.5px;color:var(--muted2);text-transform:uppercase;margin:0 0 6px 14px;letter-spacing:.02em}
+  .gfoot{font-size:11.5px;color:var(--muted2);margin:-8px 14px 14px;line-height:1.4}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:.5px solid var(--line);font-size:14px;min-height:42px}
+  .li:last-child{border-bottom:0}
+  .li .chev{margin-left:auto;color:#C4C4C7;font-size:14px}
+  .li .val{margin-left:auto;color:var(--muted2)}
+  .ic{color:var(--accent);width:22px;text-align:center;font-size:15px}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .metric{background:var(--card);border-radius:14px;border:.5px solid var(--line);padding:10px}
+  .metric .mi{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;margin-bottom:6px}
+  .metric b{display:block;font-size:17px}
+  .metric span{font-size:11px;color:var(--muted)}
+  .actions{display:flex;gap:7px;margin-bottom:12px}
+  .act{flex:1;background:var(--card);border:.5px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center;color:var(--accent);font-size:11px;font-weight:600}
+  .act i{display:block;font-style:normal;font-size:15px;margin-bottom:3px}
+  .sec{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin:6px 2px 7px}
+  .sec span{font-weight:400;color:var(--muted);font-size:13px}
+  .row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:.5px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .av{width:36px;height:36px;border-radius:50%;background:var(--soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex-shrink:0}
+  .rt{flex:1;min-width:0}
+  .rt b{font-size:13.5px;display:flex;align-items:center;gap:5px}
+  .rt small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rr{text-align:right;font-size:10.5px;color:#B0B0B5;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+  .st{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;white-space:nowrap}
+  .s-req{color:var(--warning);background:rgba(183,121,31,.12)} .s-quo{color:var(--accent);background:var(--soft)}
+  .s-boo{color:var(--info);background:rgba(59,110,168,.12)} .s-pro{color:var(--indigo);background:rgba(90,90,166,.12)}
+  .s-rea{color:var(--success);background:rgba(46,125,91,.12)} .s-pic{color:var(--neutral);background:rgba(107,114,128,.12)}
+  .pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+  .kv{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;gap:10px}
+  .kv span:first-child{color:var(--muted)}
+  .kv.b{font-weight:600} .kv.b span:first-child{color:var(--ink)}
+  .btn{display:block;text-align:center;border-radius:11px;padding:11px;font-weight:600;font-size:14px}
+  .btn.p{background:var(--accent);color:#fff} .btn.s{background:var(--soft);color:var(--accent)}
+  .btns{display:flex;gap:7px} .btns .btn{flex:1;font-size:12.5px;padding:9px}
+  .h{font-size:14.5px;font-weight:600;margin:0 0 6px}
+  .sub{font-size:12px;color:var(--muted);line-height:1.4;margin:0}
+  .bar{display:flex;gap:3px;margin:8px 0 4px} .bar i{flex:1;height:4px;border-radius:4px;background:var(--line)} .bar i.on{background:var(--accent)}
+  .ph{aspect-ratio:1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .seg{display:flex;background:#E3E3E8;border-radius:8px;padding:2px;margin-bottom:10px}
+  .seg span{flex:1;text-align:center;font-size:11.5px;padding:5px 0;border-radius:6px}
+  .seg span.on{background:#fff;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+  .search{background:#E3E3E8;border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted2);margin-bottom:10px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
+  .cal .w{font-size:10px;color:var(--muted);font-weight:600;padding:3px 0}
+  .cal .d{height:34px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+  .cal .d em{display:flex;gap:2px;height:4px} .cal .d em b{width:4px;height:4px;border-radius:50%;background:var(--accent)}
+  .cal .d.sel{background:var(--accent);color:#fff;font-weight:600} .cal .d.sel em b{background:#fff}
+  .cal .d.today{outline:1px solid var(--accent)} .cal .d.blk{color:var(--muted2);text-decoration:line-through;background:rgba(176,58,72,.08)}
+  .prog{height:4px;background:var(--line);border-radius:4px;margin:4px 0 8px;overflow:hidden} .prog b{display:block;height:100%;background:var(--accent)}
+  .field{background:var(--card);border-radius:11px;padding:11px 12px;font-size:14px;color:var(--muted2);margin-bottom:8px;border:.5px solid var(--line)}
+  .bub{max-width:78%;padding:8px 11px;border-radius:15px;font-size:12.5px;line-height:1.38;margin:5px 0}
+  .bub.me{background:var(--accent);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+  .bub.them{background:#fff;border:.5px solid var(--line);border-bottom-left-radius:4px}
+  .compose{display:flex;gap:7px;align-items:center;padding:8px 12px;background:rgba(249,249,249,.94);border-top:.5px solid var(--line)}
+  .compose .f{flex:1;background:#fff;border:.5px solid var(--line);border-radius:16px;padding:7px 11px;font-size:12.5px;color:var(--muted2)}
+  .send{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .next{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:.05em}
+  .qr{width:150px;height:150px;margin:0 auto 10px;background:#fff;padding:8px;border-radius:10px;
+      background-image:repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,#000 0 6px,transparent 6px 12px);background-blend-mode:normal;opacity:.9}
+  .sheetbar{display:flex;justify-content:space-between;align-items:center;padding:4px 0 10px;font-size:14px;color:var(--accent)}
+  .sheetbar b{color:var(--ink)}
+  .social{display:flex;gap:6px;margin-top:6px}
+  .social span{font-size:10.5px;font-weight:600;padding:5px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+  .cover{height:84px;background:linear-gradient(135deg,#8a4868,#6b344f);position:relative}
+  .logo{width:48px;height:48px;border-radius:11px;background:linear-gradient(135deg,#f3dfe7,#dcb7c7);border:3px solid #fff;position:absolute;left:12px;bottom:-22px;display:flex;align-items:center;justify-content:center}
+
+  .sw{margin-left:auto;width:42px;height:25px;border-radius:13px;background:#34C759;position:relative;flex-shrink:0}
+  .sw i{position:absolute;right:2px;top:2px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .sw.off{background:#E3E3E8} .sw.off i{right:auto;left:2px}
+  .steps{display:flex;gap:3px;margin:2px 0 4px} .steps i{flex:1;height:4px;border-radius:4px;background:var(--line)} .steps i.on{background:var(--accent)}
+  .stepn{font-size:11px;color:var(--muted);margin-bottom:10px}
+  .st-title{font-size:21px;font-weight:700;margin:0 0 4px}
+  .st-sub{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.4}
+  .foot{padding:10px 14px 14px;background:rgba(249,249,249,.94);border-top:.5px solid var(--line)}
+  .days{display:flex;gap:4px} .days span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:7px 0;border-radius:7px;background:var(--bg)} .days span.on{background:var(--accent);color:#fff}
+  .lab{font-size:11px;color:var(--muted);margin-bottom:3px}
+  .info{font-size:11px;color:var(--muted);display:flex;gap:6px;line-height:1.4;margin-top:6px}
+  section.sec-h{max-width:1500px;margin:0 auto;padding:18px 24px 0}
+  section.sec-h h2{margin:0;font-size:18px} section.sec-h p{margin:4px 0 0;color:var(--muted);font-size:13px}
+  .hl{background:rgba(247,201,72,.45);border-radius:3px;padding:0 1px}
+  .typing{color:var(--ink)} .typing:after{content:"";display:inline-block;width:1.5px;height:15px;background:var(--accent);margin-left:1px;vertical-align:-2px}
+  .sugg{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:.5px solid var(--line);background:#FBF8FA}
+  .sugg .av{width:28px;height:28px;font-size:11px}
+  .warn{color:var(--warning);font-size:11.5px;font-weight:600}
+  .contact{display:flex;gap:8px;justify-content:center;margin:8px 0 12px} .contact span{width:68px;height:48px;border-radius:11px;background:var(--card);border:.5px solid var(--line);color:var(--accent);font-size:10.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px} .contact span i{font-style:normal;font-size:14px}
+  .new{font-size:9.5px;font-weight:700;color:#fff;background:var(--success);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+  .hdr{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+  .hdr .logo2{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#f3dfe7,#dcb7c7);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .hdr>div:nth-child(2){min-width:0;flex:1}
+  .hdr b{display:block;font-size:13.5px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr .city{font-size:13px;color:var(--muted2)}
+  .hdr .pill{margin-left:auto;margin-top:3px;white-space:nowrap;flex-shrink:0;background:rgba(107,114,128,.12);color:var(--neutral)}
+  .m4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+  .m4 div{background:var(--card);border:.5px solid var(--line);border-radius:11px;padding:7px 6px 8px;min-width:0}
+  .m4 span{display:block;font-size:9.5px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);white-space:nowrap}
+  .m4 span i{font-style:normal;margin-right:2px}
+  .m4 b{display:block;font-size:12.5px;margin-top:4px;white-space:nowrap;letter-spacing:-.2px}
+  .act3{display:flex;gap:6px;margin-bottom:12px}
+  .act3 div{flex:1;background:var(--card);border:.5px solid var(--line);border-radius:12px;height:36px;display:flex;align-items:center;justify-content:center;gap:4px;color:var(--accent);font-size:11.5px;font-weight:600;white-space:nowrap}
+  .act3 div i{font-style:normal;font-size:12px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Crumbook baker app — iOS screens</h1>
+  <p>Visual preview of the SwiftUI screens in the Xcode project (same layout, colors and sample data). In Xcode, run the app or open any screen file to see the live version in the canvas. Requirement IDs are shown next to each screen name. 36 screens: 12 for new baker setup, 19 for daily use and 5 for customer search.</p>
+</header>
+
+<section class="sec-h"><h2>New baker setup</h2><p>Runs once after a new baker's first sign-in (B-40). Every bakery setting can be set here, optional steps can be skipped, and everything can be changed later in Settings.</p></section>
+<div class="gallery">
+<figure><figcaption>Sign in as a new baker <span>Email code + "I'm new"</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span></span><span></span><span></span></div>
+  <div style="padding:14px 8px 0"><div style="width:52px;height:52px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px">🎂</div>
+  <div class="large" style="margin-top:10px">Crumbook</div>
+  <p class="sub" style="font-size:13.5px;margin-bottom:18px">Custom orders, deposits and pickups for home bakers.</p>
+  <div class="field" style="color:var(--ink)">maria@mariascakes.com</div>
+  <div class="btn p" style="margin-top:6px">Send code</div>
+  <p class="sub" style="margin:10px 0 14px">We'll email you a 6-digit code. No password needed.</p>
+  <div class="li" style="background:#fff;border-radius:11px;padding:10px 12px"><div><b style="font-size:13px">I'm new to Crumbook</b><div class="sub" style="font-size:11px">Set up a new bakery after signing in</div></div><span class="sw"><i></i></span></div></div></div></div></figure>
+<figure><figcaption>Welcome <span>B-40 step 0</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span></span><span></span><span></span></div>
+  <div style="padding:8px 4px"><div style="width:56px;height:56px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:6px">🎂</div>
+  <div class="large" style="font-size:26px;margin-top:12px">Let's set up your bakery</div>
+  <p class="sub" style="font-size:13px;margin-bottom:14px">About 5 minutes. When you're done, you'll have a shop link to share with customers.</p>
+  <div class="card" style="font-size:12.5px;line-height:1.9">
+    <div><span class="ic">👤</span> Your bakery details and shop link</div>
+    <div><span class="ic">🎂</span> Cakes, cake pops and cupcakes with your prices</div>
+    <div><span class="ic">🗓</span> Pickup times and daily capacity</div>
+    <div><span class="ic">📄</span> Deposits, policies and sales tax</div>
+    <div><span class="ic">💳</span> How customers pay you</div>
+    <div><span class="ic">🔔</span> Automatic reminders to customers</div></div></div></div><div class="foot"><div class="btn p">Set up my bakery</div></div></div></figure>
+<figure><figcaption>Your bakery <span>B-40 step 1 · B-01</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span></span></div><div class="steps"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="stepn">Step 1 of 8</div>
+  <div class="st-title">Your bakery</div><p class="st-sub" style="margin-bottom:8px">This is what customers see on your shop page.</p>
+  <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><div class="ph" style="width:60px;background:linear-gradient(135deg,#f3dfe7,#dcb7c7)">🎂</div><div style="flex:1;display:flex;flex-direction:column;gap:6px"><div class="btn s" style="font-size:12.5px;padding:7px">🖼 Add logo</div><div class="btn s" style="font-size:12.5px;padding:7px;margin:0">Add cover photo</div></div></div>
+  <div class="card">
+    <div class="lab">Bakery name</div><div style="font-size:13.5px;margin-bottom:8px">Maria's Cakes</div>
+    <div class="lab">City and state</div><div style="font-size:13.5px;margin-bottom:8px">Prosper, TX</div>
+    <div class="lab">Short bio</div><div style="font-size:13px;margin-bottom:8px">Birthday cakes and cake pops, baked to order.</div>
+    <div class="lab">Pickup address</div><div style="font-size:13px">1450 Frontier Pkwy, Prosper, TX 75078</div>
+    <div class="sub" style="font-size:10.5px;margin-top:3px">Only shown to customers after they pay the deposit.</div></div>
+  <div class="card" style="padding:8px 12px;font-size:12px">
+    <div class="kv" style="font-size:12px"><span>Contact</span><span style="color:var(--ink)">(469) 555-0123 · email ›</span></div>
+    <div class="kv" style="font-size:12px;align-items:center"><span>Brand color</span><span style="width:14px;height:14px;border-radius:50%;background:var(--accent)"></span></div>
+    <div class="kv" style="font-size:12px"><span>Shop link</span><span style="color:var(--accent)">…/marias-cakes ›</span></div></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>What you make <span>B-40 step 2 · B-02</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span></span></div><div class="steps"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="stepn">Step 2 of 8</div>
+  <div class="st-title">What you make</div><p class="st-sub">Turn on what you sell and set starting prices. Customize options now or later.</p>
+  <div class="card"><div style="display:flex;align-items:center"><b style="font-size:14px">🎂 Custom cake</b><span class="sw"><i></i></span></div>
+    <div class="kv" style="margin-top:8px"><span>Starting price per each</span><span>$65.00</span></div>
+    <div class="kv"><span>Minimum order: 1</span><span>－ ＋</span></div>
+    <div class="kv"><span>Book 10 days ahead</span><span>－ ＋</span></div>
+    <div class="sub" style="font-size:10.5px">Size · Tiers · Flavor · Frosting options included</div>
+    <div style="font-size:12px;color:var(--accent);margin-top:6px">⚙ Customize sizes, flavors and order-form questions ›</div></div>
+  <div class="card"><div style="display:flex;align-items:center"><b style="font-size:14px">🍭 Cake pops</b><span class="sw"><i></i></span></div>
+    <div class="kv" style="margin-top:8px"><span>Starting price per dozen</span><span>$36.00</span></div>
+    <div class="kv"><span>Book 5 days ahead</span><span>－ ＋</span></div></div>
+  <div class="card"><div style="display:flex;align-items:center"><b style="font-size:14px">🧁 Cupcakes</b><span class="sw off"><i></i></span></div></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>Pickup times and capacity <span>B-40 step 3 · B-08, B-09</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span></span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="stepn">Step 3 of 8</div>
+  <div class="st-title">Pickup times and capacity</div><p class="st-sub">Customers can only choose these times; full days are greyed out.</p>
+  <div class="card"><div class="lab">Pickup days</div>
+    <div class="days"><span>S</span><span>M</span><span>T</span><span>W</span><span class="on">T</span><span class="on">F</span><span class="on">S</span></div>
+    <div style="height:.5px;background:var(--line);margin:10px 0"></div>
+    <div class="kv"><span>From 10:00 AM</span><span>－ ＋</span></div>
+    <div class="kv"><span>Until 6:00 PM</span><span>－ ＋</span></div>
+    <div class="kv"><span>Time slots</span><span>30 min ⌃</span></div>
+    <div class="kv"><span>Up to 2 orders per slot</span><span>－ ＋</span></div></div>
+  <div class="card"><div class="lab">Most you can make in one day</div>
+    <div class="kv"><span>Custom cake: 3 cakes</span><span>－ ＋</span></div>
+    <div class="kv"><span>Cake pops: 96 pieces</span><span>－ ＋</span></div></div>
+  <div class="card"><div class="lab">Pickup instructions</div><div style="font-size:12px">Text when you arrive; I'll bring it to the porch.</div></div>
+  <div class="card" style="display:flex;justify-content:space-between;font-size:13px">Blocked dates and vacations<span style="color:var(--accent)">Dec 24, 25 ›</span></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>Deposits and policies <span>B-40 step 4 · B-30</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span></span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div><div class="stepn">Step 4 of 8</div>
+  <div class="st-title">Deposits and policies</div><p class="st-sub">Customers sign these before paying. We've filled in common wording; edit it to fit.</p>
+  <div class="card">
+    <div class="kv"><span>Deposit to book: 50%</span><span>－ ＋</span></div>
+    <div class="kv"><span>Pay in full for orders under</span><span>$75.00</span></div>
+    <div class="kv"><span>Quotes expire after 48 hours</span><span>－ ＋</span></div>
+    <div class="kv"><span>Changes lock 72 hours before pickup</span><span>－ ＋</span></div></div>
+  <div class="card"><div class="lab">Cancellation and refunds</div><div style="font-size:12px;line-height:1.4">Deposits are non-refundable within 7 days of pickup. Earlier cancellations receive a 50% deposit refund.</div></div>
+  <div class="card" style="padding:8px 12px"><div class="kv" style="font-size:12.5px"><span style="color:var(--ink)">General, pickup and delivery terms</span><span>Edit ›</span></div><div class="kv" style="font-size:12.5px"><span style="color:var(--ink)">Allergen note, design likeness</span><span>Edit ›</span></div>
+    <div style="display:flex;align-items:center;font-size:12.5px;margin-top:4px">Require typed-name signature<span class="sw"><i></i></span></div></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>Sales tax, delivery and tips <span>B-40 step 5 · B-23–25</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span></span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="stepn">Step 5 of 8</div>
+  <div class="st-title">Sales tax, delivery and tips</div><p class="st-sub">Choose what applies to your bakery.</p>
+  <div class="card"><div style="display:flex;align-items:center"><div><b style="font-size:14px">Charge sales tax</b><div class="sub" style="font-size:11px">Quotes show no sales tax</div></div><span class="sw off"><i></i></span></div>
+    <div class="info"><span>ⓘ</span><span>Many states exempt cottage-food bakery sales from sales tax, such as Texas. Leave this off unless your state or city requires it. Crumbook doesn't give tax advice.</span></div></div>
+  <div class="card"><div style="display:flex;align-items:center"><b style="font-size:14px">Offer delivery</b><span class="sw"><i></i></span></div>
+    <div class="kv" style="margin-top:8px"><span>Flat delivery fee</span><span>$15.00</span></div>
+    <div class="kv"><span>Within 10 miles</span><span>－ ＋</span></div>
+    <div class="kv"><span>Or only these ZIP codes</span><span style="color:var(--muted2)">75078, 75009</span></div></div>
+  <div class="card"><div style="display:flex;align-items:center"><b style="font-size:14px">Offer optional tips</b><span class="sw"><i></i></span></div>
+    <div class="sub" style="font-size:11px;margin-top:4px">Shown only when customers pay the balance.</div>
+    <div class="kv" style="margin-top:4px"><span>Suggested amounts</span><span>10% · 15% · 20%</span></div></div>
+  <div class="card" style="padding:10px 12px"><div class="kv" style="font-size:13px"><span style="color:var(--ink)">Time zone</span><span>Central Time ⌃</span></div></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>How you get paid <span>B-40 step 6 · B-10</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span>Skip</span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></div><div class="stepn">Step 6 of 8</div>
+  <div class="st-title">How you get paid</div><p class="st-sub">Show customers the ways you accept payment.</p>
+  <div class="card">
+    <div style="display:flex;align-items:center;font-size:13.5px">Cash<span class="sw"><i></i></span></div>
+    <div style="height:.5px;background:var(--line);margin:8px 0"></div>
+    <div class="kv"><span style="color:var(--ink)">Zelle</span><span>maria@mariascakes.com</span></div>
+    <div class="kv"><span style="color:var(--ink)">Venmo</span><span>@mariascakes</span></div>
+    <div class="kv"><span style="color:var(--ink)">PayPal</span><span style="color:var(--muted2)">Email or link</span></div>
+    <div class="kv"><span style="color:var(--ink)">Cash App</span><span style="color:var(--muted2)">$cashtag</span></div>
+    <div style="height:.5px;background:var(--line);margin:8px 0"></div>
+    <div style="display:flex;align-items:center;font-size:13.5px">Allow pay at pickup<span class="sw"><i></i></span></div></div>
+  <div class="card"><b style="font-size:14px">💳 Card and Apple Pay</b><p class="sub" style="font-size:11px;margin:4px 0 8px">Money goes straight to your bank. Stripe charges about 2.9% + 30¢ per card payment.</p><div class="btn s" style="font-size:13px;padding:9px">Connect Stripe (optional)</div></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>Customer reminders <span>B-40 step 7 · B-14</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span>Skip</span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><div class="stepn">Step 7 of 8</div>
+  <div class="st-title">Customer reminders</div><p class="st-sub">Sent automatically by email with a link to the order. You get a push alert when the customer acts.</p>
+  <div class="card">
+    <div style="display:flex;align-items:center;font-size:13px;padding:3px 0">Quote about to expire<span class="sw"><i></i></span></div>
+    <div style="display:flex;align-items:center;font-size:13px;padding:3px 0">Deposit due<span class="sw"><i></i></span></div>
+    <div style="display:flex;align-items:center;font-size:13px;padding:3px 0">Design approval due<span class="sw"><i></i></span></div>
+    <div style="display:flex;align-items:center;font-size:13px;padding:3px 0">Balance due<span class="sw"><i></i></span></div>
+    <div style="display:flex;align-items:center;font-size:13px;padding:3px 0">Pickup or delivery coming up<span class="sw"><i></i></span></div></div>
+  <div class="card"><div class="lab">When to send</div>
+    <div class="kv"><span>Quote expiring: 12 h before</span><span>－ ＋</span></div>
+    <div class="kv"><span>Balance due: 2 days before</span><span>－ ＋</span></div>
+    <div class="kv"><span>Pickup: 24 h before</span><span>－ ＋</span></div>
+    <div class="kv"><span>Quiet after 9:00 PM</span><span>－ ＋</span></div>
+    <div class="kv"><span>Resume at 8:00 AM</span><span>－ ＋</span></div></div>
+</div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>Show your recent work <span>B-40 step 8 · B-01</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span>‹</span><span></span><span>Skip</span></div><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="stepn">Step 8 of 8</div>
+  <div class="st-title">Show your recent work</div><p class="st-sub">Customers see these as buttons on your shop page.</p>
+  <div class="card">
+    <div class="kv"><span style="color:var(--ink)">Instagram</span><span>@mariascakes</span></div>
+    <div class="kv"><span style="color:var(--ink)">Facebook</span><span>mariascakestx</span></div>
+    <div class="kv"><span style="color:var(--ink)">YouTube</span><span style="color:var(--muted2)">@yourchannel</span></div></div>
+  <div class="social"><span>◎ Instagram</span><span>👥 Facebook</span></div></div><div class="foot"><div class="btn p">Continue</div></div></div></figure>
+<figure><figcaption>Your shop is ready <span>B-40 final step · B-03</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span></span><span></span><span></span></div>
+  <div style="text-align:center;padding-top:10px">
+    <div style="font-size:46px;color:var(--success)">✓</div>
+    <div class="st-title" style="font-size:22px">Your shop is ready</div>
+    <p class="st-sub">Share this link in your Instagram and Facebook bio, or print the QR code.</p>
+    <div class="qr"></div>
+    <div style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--accent);margin-bottom:10px">crumbook.app/marias-cakes</div>
+    <div class="btns"><div class="btn s">Copy link</div><div class="btn s">Share</div></div></div></div><div class="foot"><div class="btn p">Go to my dashboard</div></div></div></figure>
+<figure><figcaption>First dashboard <span>B-41 setup checklist</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body"><div class="navrow"><span></span><span></span><span></span></div>
+  <div class="large" style="margin-top:-6px">Today</div>
+  <div class="hdr"><div class="logo2">🎂</div><div><b>Maria's Cakes</b><div class="city">Prosper, TX</div></div><span class="pill">Free plan</span></div>
+  <div class="m4"><div><span><i style="color:var(--success)">↗</i>Paid</span><b>$0.00</b></div><div><span><i style="color:var(--warning)">⏱</i>Due</span><b>$0.00</b></div><div><span><i style="color:var(--info)">🔒</i>Deposits</span><b>$0.00</b></div><div><span><i style="color:var(--accent)">⤓</i>Requests</span><b>0</b></div></div>
+  <div class="act3"><div><i>＋</i>New order</div><div><i>▦</i>Share shop</div><div><i>📣</i>Announce</div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Finish setting up <span>3 of 5</span></div>
+    <div class="prog"><b style="width:60%"></b></div>
+    <div class="kv" style="font-size:13px"><span style="color:var(--success)">✓ <s style="color:var(--muted)">Add your logo</s></span><span></span></div>
+    <div class="kv" style="font-size:13px"><span style="color:var(--success)">✓ <s style="color:var(--muted)">Add your pickup address</s></span><span></span></div>
+    <div class="kv" style="font-size:13px"><span style="color:var(--ink)">○ Connect Stripe for card payments</span><span>›</span></div>
+    <div class="kv" style="font-size:13px"><span style="color:var(--success)">✓ <s style="color:var(--muted)">Add Instagram, Facebook or YouTube</s></span><span></span></div>
+    <div class="kv" style="font-size:13px"><span style="color:var(--ink)">○ Share your shop link</span><span>›</span></div></div>
+  <div class="sec">Today <span>Sat, Dec 5</span></div>
+  <div class="card"><p class="sub">No pickups or deliveries today.</p></div></div><div class="tabbar"><div class="tab on"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests</div><div class="tab"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div></div></figure>
+</div>
+<section class="sec-h"><h2>Daily use</h2><p>The screens an existing baker uses every day.</p></section>
+<div class="gallery">
+
+<!-- 1 Sign in -->
+<figure><figcaption>Sign in <span>Email code · no password</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body" style="padding:30px 22px">
+  <div style="width:56px;height:56px;border-radius:14px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px">🎂</div>
+  <div class="large" style="margin-top:12px">Crumbook</div>
+  <p class="sub" style="font-size:14px;margin-bottom:24px">Custom orders, deposits and pickups for home bakers.</p>
+  <div class="field" style="color:var(--ink)">indira@cakeflavors.com</div>
+  <div class="btn p" style="margin-top:6px">Send code</div>
+  <p class="sub" style="margin-top:10px">We'll email you a 6-digit code. No password needed.</p>
+  <p class="sub" style="position:absolute;bottom:26px;left:22px;right:22px;font-size:11px">By continuing you agree to the Terms of Service and Privacy Policy.</p>
+</div></div></figure>
+
+<!-- 2 Today -->
+<figure><figcaption>Today <span>Dashboard · sales summary</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="large">Today</div>
+  <div class="hdr"><div class="logo2">🎂</div><div><b>Cake Flavors by Indira</b><div class="city">Prosper, TX</div></div><span class="pill">Free plan</span></div>
+  <div class="m4"><div><span><i style="color:var(--success)">↗</i>Paid</span><b>$304.50</b></div><div><span><i style="color:var(--warning)">⏱</i>Due</span><b>$215.00</b></div><div><span><i style="color:var(--info)">🔒</i>Deposits</span><b>$311.00</b></div><div><span><i style="color:var(--accent)">⤓</i>Requests</span><b>2</b></div></div>
+  <div class="act3"><div><i>＋</i>New order</div><div><i>▦</i>Share shop</div><div><i>📣</i>Announce</div></div>
+  <div class="sec">Today <span>Sat, Dec 5</span></div>
+  <div class="card" style="padding:4px 12px">
+    <div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez</b><small>Cupcakes</small><small>🛍 Sat, Dec 5, 3:00 PM</small></div><div class="rr"><span class="st s-pro">In production</span>#1031</div></div>
+    <div class="row"><div class="av">PS</div><div class="rt"><b>Priya Shah</b><small>Custom celebration cake</small><small>🛍 Sat, Dec 5, 5:00 PM</small></div><div class="rr"><span class="st s-rea">Ready</span>#1029</div></div>
+  </div>
+</div>
+<div class="tabbar"><div class="tab on"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- 3 Requests -->
+<figure><figcaption>Requests <span>B-04</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="large">Requests</div>
+  <div class="group" style="padding:0 12px">
+    <div class="row"><div class="av">PS</div><div class="rt"><b>Priya Shah</b><small>Cupcakes</small><small>🛍 Mon, Dec 14, 2:00 PM</small></div><div class="rr"><span class="st s-req">Requested</span>#1043</div></div>
+    <div class="row"><div class="av">DW</div><div class="rt"><b>Dan Whitaker <i style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block"></i></b><small>Custom celebration cake</small><small>🛍 Thu, Dec 17, 11:00 AM</small></div><div class="rr"><span class="st s-req">Requested</span>#1042</div></div>
+  </div>
+  <p class="gfoot" style="margin-top:-6px">Requests don't hold a date until the customer pays the deposit.</p>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab on"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- 4 Request detail -->
+<figure><figcaption>Request detail <span>B-04, B-27, capacity check</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Requests</span><b>Request #1042</b><span></span></div>
+  <div class="card" style="display:flex;gap:10px;align-items:center;margin-top:6px">
+    <div class="av" style="width:42px;height:42px">DW</div>
+    <div style="flex:1"><b style="font-size:14px">Dan Whitaker</b><div class="sub">(214) 555-0187</div><div class="sub">dan.w@example.com</div></div>
+    <div class="av" style="width:34px;height:34px">✉︎</div>
+  </div>
+  <div class="card"><div class="h">Request</div>
+    <div style="font-size:12.5px;font-weight:600">🎂 1 × Custom celebration cake</div><div class="sub">8″ · 2 tiers · Chocolate fudge · Buttercream</div>
+    <div style="height:.5px;background:var(--line);margin:7px 0"></div>
+    <div class="kv"><span>Pickup</span><span>Thu, Dec 17, 11:00 AM</span></div>
+    <div class="kv"><span>Guests</span><span>20</span></div>
+    <div class="kv"><span>Inscription</span><span>“Happy 40th, Sam!”</span></div>
+  </div>
+  <div class="card"><div class="h">Your questions</div><div class="sub">What is the occasion?</div><div style="font-size:12.5px;margin-bottom:4px">Birthday</div><div class="sub">Theme or colors</div><div style="font-size:12.5px">Navy and gold</div></div>
+  <div class="card" style="display:flex;gap:8px;align-items:center"><span style="color:var(--success);font-size:18px">✓</span><div><b style="font-size:12.5px">You have room that day</b><div class="sub">Custom cake: 0 of 3 booked</div></div></div>
+  <div class="btn p">Build quote</div>
+  <div class="btns" style="margin-top:7px"><div class="btn s">Ask a question</div><div class="btn s">Decline</div></div>
+</div></div></figure>
+
+<!-- 5 Quote builder -->
+<figure><figcaption>Quote builder <span>B-05, B-06</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span>Cancel</span><b>Quote for #1042</b><span style="font-weight:600">Send</span></div>
+  <div class="ghead">Items and add-ons</div>
+  <div class="group"><div class="li">1 × Custom cake (8″, 2 tiers)<span class="val" style="color:var(--ink)">$180.00</span></div><div class="li" style="color:var(--accent)">⊕ Add line item</div></div>
+  <div class="ghead">Adjustments</div>
+  <div class="group"><div class="li">Discount<span class="val">$0.00</span></div></div>
+  <p class="gfoot" style="margin-top:-8px">No sales tax: it's turned off for this bakery.</p>
+  <div class="ghead">Deposit and timing</div>
+  <div class="group"><div style="padding:8px 12px"><div class="seg" style="margin:0"><span class="on">Percent</span><span>Fixed amount</span></div></div><div class="li">Deposit (%)<span class="val">50</span></div><div class="li">Balance due<span class="val" style="color:var(--accent)">Dec 15, 2026</span></div><div class="li">Quote expires in 48 hours<span class="val">－ ＋</span></div></div>
+  <div class="ghead">Summary</div>
+  <div class="group" style="padding:6px 12px"><div class="kv"><span>Subtotal</span><span>$180.00</span></div><div class="kv b"><span>Total</span><span>$180.00</span></div><div class="kv b"><span>Due now to book</span><span>$90.00</span></div></div>
+</div></div></figure>
+
+<!-- 6 Orders -->
+<figure><figcaption>Orders <span>B-38 search and filters</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>⊜</span><span></span><span style="font-size:17px">👥&nbsp;&nbsp;<span style="font-size:20px">＋</span></span></div>
+  <div class="large" style="margin-top:0">Orders</div>
+  <div class="search">🔍 Name, phone, email, order # or product</div>
+  <div class="seg"><span class="on">Active</span><span>Next 7 days</span><span>Completed</span><span>All</span></div>
+  <div class="ghead">6 orders</div>
+  <div class="group" style="padding:0 12px">
+    <div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez</b><small>Cupcakes</small><small>🛍 Sat, Dec 5, 3:00 PM</small></div><div class="rr"><span class="st s-pro">In production</span>#1031</div></div>
+    <div class="row"><div class="av">PS</div><div class="rt"><b>Priya Shah</b><small>Custom celebration cake</small><small>🛍 Sat, Dec 5, 5:00 PM</small></div><div class="rr"><span class="st s-rea">Ready</span>#1029</div></div>
+    <div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez <i style="width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block"></i></b><small>Custom celebration cake</small><small>🚗 Thu, Dec 10, 12:00 PM</small></div><div class="rr"><span class="st s-boo">Booked</span>#1036</div></div>
+    <div class="row"><div class="av">JE</div><div class="rt"><b>Jordan Ellis <span style="color:var(--accent);font-size:10px">👁</span></b><small>Cake pops</small><small>🛍 Sun, Dec 13, 10:00 AM</small></div><div class="rr"><span class="st s-quo">Quoted</span>#1040</div></div>
+    <div class="row"><div class="av">PS</div><div class="rt"><b>Priya Shah</b><small>Cupcakes</small><small>🛍 Mon, Dec 14, 2:00 PM</small></div><div class="rr"><span class="st s-req">Requested</span>#1043</div></div>
+  </div>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab on"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- 7 Order detail -->
+<figure><figcaption>Order detail <span>B-11, B-13, B-29, B-39</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Orders</span><b>Order #1036</b><span>⋯</span></div>
+  <div class="card" style="margin-top:6px">
+    <div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:42px;height:42px">ML</div><div style="flex:1"><b style="font-size:14px">Maria Lopez</b><div class="sub">(469) 555-0142</div></div><span class="st s-boo">Booked</span></div>
+    <div class="btns" style="margin-top:9px"><div class="btn s">💬 Text</div><div class="btn s">📞 Call</div><div class="btn s">✉︎ Email</div></div>
+    <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="sub" style="font-size:11px">Step 3 of 8: Booked</div>
+    <div style="margin-top:7px"><span class="pill" style="background:rgba(59,110,168,.12);color:var(--info)">🚗 Delivery</span> <span class="pill" style="background:rgba(107,114,128,.12);color:var(--neutral)">⏱ Thu, Dec 10, 12:00 PM</span></div>
+    <div class="sub" style="color:var(--accent);margin-top:6px">👁 Customer viewed the quote 6 days ago</div>
+  </div>
+  <div class="card"><div class="next">NEXT STEP</div><div class="h" style="margin-top:2px">Waiting for design approval</div><p class="sub" style="margin-bottom:8px">The customer can approve or comment on the design board.</p><div class="btn p">Mark design approved</div></div>
+  <div class="card"><div class="h">Payments</div><div class="kv"><span>Order total</span><span>$345.00</span></div><div class="kv"><span>Paid</span><span>$172.50</span></div><div class="kv b"><span>Balance</span><span>$172.50</span></div></div>
+  <div class="card" style="padding:2px 12px"><div class="li" style="padding:9px 0"><span class="ic">🖼</span>Design board<span class="val" style="font-size:12px">Waiting for approval ›</span></div><div class="li" style="padding:9px 0"><span class="ic">💬</span>Messages<span class="val" style="font-size:12px;color:var(--accent)">1 unread ›</span></div></div>
+</div></div></figure>
+
+<!-- 8 Text customer -->
+<figure><figcaption>Text customer <span>B-39 · from baker's own phone</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span>Cancel</span><b>Text Maria</b><span></span></div>
+  <div class="group"><div class="li"><div class="av">ML</div><div><b style="font-size:13.5px">Maria Lopez</b><div class="sub">(469) 555-0142</div></div></div></div>
+  <div class="ghead">Message</div>
+  <div class="group" style="padding:8px 12px">
+    <div class="seg"><span>Order link</span><span>Ready</span><span class="on">Balance due</span><span>Blank</span></div>
+    <div style="font-size:13px;line-height:1.45">Hi Maria, a friendly reminder that the balance of $172.50 for order #1036 is due. You can pay here: https://crumbook.app/o/4f9a2c</div>
+  </div>
+  <p class="gfoot">Sends from your own number and phone plan, like any text. Replies arrive in your Messages app, not in Crumbook.</p>
+  <div class="btn p">💬 Open in Messages</div>
+</div></div></figure>
+
+<!-- 9 Design board -->
+<figure><figcaption>Design board <span>B-07</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Order #1036</span><b>Design board</b><span></span></div>
+  <div class="card" style="display:flex;gap:10px;align-items:center;margin-top:6px"><span style="color:var(--warning);font-size:18px">⏳</span><div><b style="font-size:12.5px">Waiting for the customer</b><div class="sub">They can approve or pin comments on the image.</div></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Customer inspiration <span>1</span></div><div class="g3"><div><div class="ph" style="background:linear-gradient(135deg,#f6efe2,#e9d6b6)">🖼</div><div class="sub" style="font-size:10px;margin-top:3px">Ivory with sugar flowers</div></div></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Baker sketch / mock <span>1</span></div><div class="g3"><div><div class="ph" style="background:linear-gradient(135deg,#f4e4ec,#dfbccd)">🖼</div><div class="sub" style="font-size:10px;margin-top:3px">Sketch v1 – cascading roses</div></div></div></div>
+  <div class="card"><div class="sec" style="margin-top:0">Finished cake</div><p class="sub">Added when you mark the order ready.</p></div>
+</div>
+<div class="compose" style="padding:10px 14px"><div class="btn s" style="flex:1;padding:9px">＋ Add sketch</div><div class="btn p" style="flex:1;padding:9px;opacity:.5">Sign-off requested</div></div>
+</div></figure>
+
+<!-- 10 Chat -->
+<figure><figcaption>Messages <span>B-12</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Order #1036</span><b>Maria Lopez</b><span></span></div>
+  <p class="sub" style="text-align:center;font-size:11px;margin:8px 0">Messages about order #1036 only. Maria Lopez gets an email when you reply.</p>
+  <div class="bub me">Here's the sketch. Let me know if you'd like the roses on the left side instead.</div>
+  <div style="text-align:right;font-size:10px;color:var(--muted2)">10:00 AM</div>
+  <div class="bub them">Love it! Could we add a little gold leaf on the middle tier?</div>
+  <div style="font-size:10px;color:var(--muted2)">12:00 PM</div>
+</div>
+<div class="compose"><span style="color:var(--accent);font-size:17px">🖼</span><div class="f">Message</div><div class="send">↑</div></div>
+</div></figure>
+
+<!-- 11 Record payment -->
+<figure><figcaption>Record payment <span>B-10, B-28 receipts</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span>Cancel</span><b>Record payment</b><span style="font-weight:600">Save</span></div>
+  <div class="group" style="padding:6px 12px"><div class="kv"><span>Order total</span><span>$126.00</span></div><div class="kv"><span>Paid so far</span><span>$0.00</span></div><div class="kv b"><span>Balance</span><span>$126.00</span></div></div>
+  <div class="ghead">Payment</div>
+  <div class="group"><div class="li">Type<span class="val">Deposit ⌃</span></div><div class="li">Method<span class="val">Zelle ⌃</span></div><div class="li">Amount<span class="val" style="color:var(--ink)">$63.00</span></div><div class="li">Date received<span class="val">Dec 5, 3:40 PM</span></div><div class="li" style="color:var(--muted2)">Note (optional)</div></div>
+  <div class="group"><div class="li">Send receipt to customer<span style="margin-left:auto;width:42px;height:25px;border-radius:13px;background:#34C759;position:relative"><i style="position:absolute;right:2px;top:2px;width:21px;height:21px;border-radius:50%;background:#fff"></i></span></div></div>
+  <p class="gfoot">Offline payments (Zelle) aren't verified automatically. Record them once the money arrives.</p>
+  <div class="group"><div class="li" style="color:var(--accent)">🔗 Email a payment link instead</div></div>
+</div></div></figure>
+
+<!-- 12 Calendar -->
+<figure><figcaption>Calendar <span>B-08 capacity</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span></span><span></span><span>🕘</span></div>
+  <div class="large" style="margin-top:0">Calendar</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;font-weight:600;font-size:14px;margin-bottom:8px">December 2026 <span style="color:var(--accent)">‹ &nbsp; ›</span></div>
+    <div class="cal">
+      <div class="w">S</div><div class="w">M</div><div class="w">T</div><div class="w">W</div><div class="w">T</div><div class="w">F</div><div class="w">S</div>
+      <div></div><div></div><div class="d">1</div><div class="d">2</div><div class="d">3</div><div class="d">4</div><div class="d sel">5<em><b></b><b></b></em></div>
+      <div class="d">6</div><div class="d">7</div><div class="d">8</div><div class="d">9</div><div class="d">10<em><b></b></em></div><div class="d">11</div><div class="d">12</div>
+      <div class="d">13<em><b></b></em></div><div class="d">14<em><b></b></em></div><div class="d">15</div><div class="d">16</div><div class="d">17<em><b></b></em></div><div class="d">18</div><div class="d blk">19</div>
+      <div class="d">20</div><div class="d">21</div><div class="d">22</div><div class="d">23</div><div class="d blk">24</div><div class="d blk">25</div><div class="d">26</div>
+      <div class="d">27</div><div class="d">28</div><div class="d">29</div><div class="d">30</div><div class="d">31</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="h">Saturday, December 5</div>
+    <div class="kv"><span>🎂 Custom cake</span><span>1 of 3</span></div><div class="prog"><b style="width:33%"></b></div>
+    <div class="kv"><span>🍭 Cake pops</span><span>0 of 120</span></div><div class="prog"><b style="width:0"></b></div>
+    <div class="kv"><span>🧁 Cupcakes</span><span>24 of 96</span></div><div class="prog"><b style="width:25%"></b></div>
+  </div>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab"><i>☰</i>Orders</div><div class="tab on"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- 13 Availability -->
+<figure><figcaption>Availability <span>B-09 slots, capacity, blocked dates</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Calendar</span><b>Availability</b><span></span></div>
+  <div class="ghead" style="margin-top:8px">Pickup and delivery windows</div>
+  <div class="group"><div class="li">Day<span class="val">Saturday ⌃</span></div><div class="li">From 9:00 AM<span class="val">－ ＋</span></div><div class="li">Until 1:00 PM<span class="val">－ ＋</span></div><div class="li">Slot length<span class="val">30 min ⌃</span></div><div class="li">Up to 3 orders per slot<span class="val">－ ＋</span></div></div>
+  <div class="ghead">Daily capacity</div>
+  <div class="group"><div class="li"><span class="ic">🎂</span>Custom cake<span class="val">3 cakes</span></div><div class="li"><span class="ic">🍭</span>Cake pops<span class="val">120 pieces</span></div><div class="li"><span class="ic">🧁</span>Cupcakes<span class="val">96 pieces</span></div></div>
+  <p class="gfoot">When a day reaches capacity it's greyed out for customers. Unpaid quotes don't use capacity.</p>
+  <div class="ghead">Blocked dates and vacations</div>
+  <div class="group"><div class="li">Dec 19, 24, 25<span class="val">3 dates</span></div></div>
+</div></div></figure>
+
+<!-- 14 New order -->
+<figure><figcaption>New order <span>B-15 baker-entered</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span>Cancel</span><b>New order</b><span style="font-weight:600">Send</span></div>
+  <div class="ghead">Customer</div>
+  <div class="group"><div class="li" style="color:var(--ink)">Jordan Ellis</div><div class="li" style="color:var(--ink)">(469) 555-0175</div><div class="li" style="color:var(--ink)">jordan.ellis@example.com</div></div>
+  <div class="ghead">What they ordered</div>
+  <div class="group"><div class="li">Product<span class="val">Cake pops ⌃</span></div><div class="li" style="color:var(--ink)">Birthday cake, pastel, bagged</div><div class="li">Quantity: 3<span class="val">－ ＋</span></div><div class="li">Price each<span class="val" style="color:var(--ink)">$42.00</span></div></div>
+  <div class="ghead">When and how</div>
+  <div class="group"><div class="li">Date and time<span class="val" style="color:var(--accent)">Dec 12, 10:00 AM</span></div><div style="padding:8px 12px"><div class="seg" style="margin:0"><span class="on">Pickup</span><span>Delivery</span></div></div></div>
+  <div class="group"><div class="li">Send to customer to confirm<span style="margin-left:auto;width:42px;height:25px;border-radius:13px;background:#34C759;position:relative"><i style="position:absolute;right:2px;top:2px;width:21px;height:21px;border-radius:50%;background:#fff"></i></span></div></div>
+  <p class="gfoot">They get an email with a link to review, ask for changes, accept your terms and pay the deposit. Next, you can text them the same link from your phone.</p>
+</div></div></figure>
+
+<!-- 15 Products -->
+<figure><figcaption>Products <span>B-02, B-27 custom questions</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Settings</span><b>Products</b><span></span></div>
+  <div class="ghead" style="margin-top:8px">Custom cake</div>
+  <div class="group"><div class="li"><span class="ph" style="width:30px;background:var(--soft);font-size:14px">🎂</span><div><b style="font-size:13.5px">Custom celebration cake</b><div class="sub" style="font-size:11px">From $65.00 / each · 10-day lead time</div></div><span class="chev">›</span></div><div class="li" style="color:var(--accent)">⊕ Add custom cake</div></div>
+  <div class="ghead">Cake pops</div>
+  <div class="group"><div class="li"><span class="ph" style="width:30px;background:var(--soft);font-size:14px">🍭</span><div><b style="font-size:13.5px">Cake pops</b><div class="sub" style="font-size:11px">From $36.00 / dozen · 5-day lead time</div></div><span class="chev">›</span></div></div>
+  <div class="ghead">Cupcakes</div>
+  <div class="group"><div class="li"><span class="ph" style="width:30px;background:var(--soft);font-size:14px">🧁</span><div><b style="font-size:13.5px">Cupcakes</b><div class="sub" style="font-size:11px">From $3.50 / 6 / 12 / 24 · 5-day lead time</div></div><span class="chev">›</span></div></div>
+  <div class="ghead">Inside a product</div>
+  <div class="group"><div class="li">Size<span class="val" style="font-size:11.5px">6″, 8″, 10″ ›</span></div><div class="li">Flavor<span class="val" style="font-size:11.5px">Vanilla, Chocolate… ›</span></div><div class="li">Custom questions<span class="val">3 ›</span></div></div>
+</div></div></figure>
+
+<!-- 16 Settings -->
+<figure><figcaption>Settings <span>B-14, B-21, B-23–25, B-30, B-36</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="large">Settings</div>
+  <div class="group"><div class="li"><span class="ph" style="width:38px;background:linear-gradient(135deg,#f3dfe7,#dcb7c7);font-size:16px">🎂</span><div><b style="font-size:14px">Cake Flavors by Indira</b><div class="sub" style="font-size:11px">Profile and shop branding</div></div><span class="chev">›</span></div><div class="li"><span class="ic">▦</span>Shop link, QR code and quick replies</div></div>
+  <div class="ghead">Menu and schedule</div>
+  <div class="group"><div class="li"><span class="ic">🎂</span>Products and order form<span class="chev">›</span></div><div class="li"><span class="ic">🗓</span>Availability and capacity<span class="chev">›</span></div><div class="li"><span class="ic">🚗</span>Delivery<span class="chev">›</span></div></div>
+  <div class="ghead">Money</div>
+  <div class="group"><div class="li"><span class="ic">💳</span>Payment methods<span class="chev">›</span></div><div class="li"><span class="ic">♡</span>Tips<span class="chev">›</span></div><div class="li"><span class="ic">%</span>Sales tax and time zone<span class="val" style="font-size:12px">Off ›</span></div><div class="li"><span class="ic">📄</span>Deposits, policies and terms<span class="chev">›</span></div></div>
+  <div class="ghead">Customers</div>
+  <div class="group"><div class="li"><span class="ic">🔔</span>Automatic reminders<span class="chev">›</span></div><div class="li"><span class="ic">📣</span>Announcements<span class="chev">›</span></div></div>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab on"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- 17 Branding -->
+<figure><figcaption>Profile and branding <span>B-01, B-26, social links</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Settings</span><b>Profile and branding</b><span></span></div>
+  <div class="ghead" style="margin-top:8px">Preview of your shop page</div>
+  <div class="group" style="margin-bottom:12px"><div class="cover"><div class="logo">🎂</div></div>
+    <div style="padding:28px 12px 12px"><b style="font-size:14px">Cake Flavors by Indira</b><div class="sub" style="font-size:11px">Custom celebration cakes, cake pops and cupcakes, baked to order in Prosper, TX.</div>
+    <div class="social"><span>◎ Instagram</span><span>👥 Facebook</span><span>▶ YouTube</span></div>
+    <span style="display:inline-block;margin-top:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;padding:5px 11px;border-radius:99px">Request a cake</span></div></div>
+  <div class="ghead">Images and color</div>
+  <div class="group"><div class="li" style="color:var(--accent)">Choose logo</div><div class="li" style="color:var(--accent)">Choose cover photo</div><div class="li">Brand color<span style="margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--accent)"></span></div></div>
+  <div class="ghead">Recent work on social media</div>
+  <div class="group"><div class="li"><span class="ic">◎</span>Instagram<span class="val" style="font-size:12px">@cakeflavorsbyindira</span></div><div class="li"><span class="ic">👥</span>Facebook<span class="val" style="font-size:12px">cakeflavorsbyindira</span></div><div class="li"><span class="ic">▶</span>YouTube<span class="val" style="font-size:12px">@cakeflavorsbyindira</span></div></div>
+</div></div></figure>
+
+<!-- 18 Share shop -->
+<figure><figcaption>Share your shop <span>B-03 link, QR, quick replies</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span></span><b>Share your shop</b><span style="font-weight:600">Done</span></div>
+  <div class="card" style="text-align:center">
+    <div class="qr"></div>
+    <b style="font-size:14px">Cake Flavors by Indira</b>
+    <div style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--accent);margin:3px 0 10px">crumbook.app/cake-flavors-by-indira</div>
+    <div class="btns"><div class="btn s">Copy link</div><div class="btn p">Share</div></div>
+  </div>
+  <div class="card"><div class="h">Quick replies</div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600">Send order link <span style="color:var(--accent);font-size:11.5px">Copy</span></div>
+    <p class="sub" style="font-size:11px;margin-bottom:6px">Thanks for reaching out! Please send your request here so I have every detail: https://crumbook.app/cake-flavors-by-indira</p>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600">Fully booked <span style="color:var(--accent);font-size:11.5px">Copy</span></div>
+  </div>
+</div></div></figure>
+
+<!-- 19 Paywall -->
+<figure><figcaption>Crumbook Pro <span>Subscription</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body" style="padding:6px 18px">
+  <div class="sheetbar"><span>Close</span><span></span><span></span></div>
+  <div class="large">Crumbook Pro</div>
+  <p class="sub" style="margin:-6px 0 12px">Everything you need to run custom orders.</p>
+  <div class="card" style="font-size:12.5px;line-height:1.9">
+    <div><span class="ic">∞</span> <b>Unlimited orders</b></div><div><span class="ic">💳</span> <b>Online deposits and balances</b></div><div><span class="ic">🖼</span> <b>Design board and sign-off</b></div><div><span class="ic">🔔</span> <b>Automatic reminders</b></div><div><span class="ic">🗓</span> <b>Capacity rules</b></div>
+  </div>
+  <div class="card" style="display:flex;align-items:center;gap:8px;border:1.5px solid var(--accent)"><span style="color:var(--accent)">◉</span><div style="flex:1"><b style="font-size:13px">Yearly</b><div class="sub">$119 / year</div></div><span class="pill" style="background:rgba(46,125,91,.12);color:var(--success)">2 months free</span></div>
+  <div class="card" style="display:flex;align-items:center;gap:8px"><span style="color:var(--accent)">○</span><div><b style="font-size:13px">Monthly</b><div class="sub">$12.99 / month</div></div></div>
+  <div class="btn p">Start Pro</div>
+</div></div></figure>
+
+</div>
+
+<section class="sec-h"><h2>Customer search <span class="new">NEW</span></h2><p>Find existing customers, see everything about them, and reuse their record on new orders. Open Customers from the 👥 button on the Orders screen.</p></section>
+<div class="gallery">
+
+<!-- C1 Customers list -->
+<figure><figcaption>Customers <span>Search by name, phone or email</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Orders</span><span></span><span></span></div>
+  <div class="large" style="margin-top:0">Customers</div>
+  <div class="search">🔍 Name, phone or email</div>
+  <div class="seg"><span class="on">All</span><span>Repeat</span><span>Allergies</span><span>Opted in</span></div>
+  <div class="ghead">4 customers</div>
+  <div class="group" style="padding:0 12px">
+    <div class="row"><div class="av">DW</div><div class="rt"><b>Dan Whitaker</b><small>(214) 555-0187</small><div style="display:flex;gap:5px;margin-top:3px;align-items:center"><span class="pill">🛍 2 orders</span><span style="color:var(--success);font-size:12px">✉︎</span></div></div><span class="chev" style="color:#C4C4C7">›</span></div>
+    <div class="row"><div class="av">JE</div><div class="rt"><b>Jordan Ellis</b><small>(469) 555-0175</small><div style="display:flex;gap:5px;margin-top:3px"><span class="pill">🛍 1 order</span></div></div><span style="color:#C4C4C7">›</span></div>
+    <div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez</b><small>(469) 555-0142</small><div style="display:flex;gap:5px;margin-top:3px;align-items:center"><span class="pill">🛍 2 orders</span><span style="color:var(--success);font-size:12px">✉︎</span></div></div><span style="color:#C4C4C7">›</span></div>
+    <div class="row"><div class="av">PS</div><div class="rt"><b>Priya Shah</b><small>(972) 555-0119</small><div style="display:flex;gap:5px;margin-top:3px"><span class="pill">🛍 2 orders</span><span class="pill" style="background:rgba(183,121,31,.12);color:var(--warning)">⚠ Tree nuts</span></div></div><span style="color:#C4C4C7">›</span></div>
+  </div>
+  <p class="gfoot" style="margin-top:0">✉︎ = opted in to email announcements</p>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab on"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- C2 Customer detail -->
+<figure><figcaption>Customer detail <span>All orders, allergies, notes, opt-in</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>‹ Customers</span><b>Priya Shah</b><span>Edit</span></div>
+  <div style="display:flex;align-items:center;gap:10px;margin:6px 0 8px"><div class="av" style="width:44px;height:44px;font-size:15px">PS</div><div><b style="font-size:15px">Priya Shah</b><div class="sub" style="font-size:11px">2 orders · last on Mon, Dec 14</div></div></div>
+  <div class="contact" style="margin:0 0 10px"><span style="height:42px"><i>💬</i>Text</span><span style="height:42px"><i>📞</i>Call</span><span style="height:42px"><i>✉︎</i>Email</span></div>
+  <div class="ghead">Allergies</div>
+  <div class="group"><div class="li warn" style="font-size:13px">⚠ Tree nuts</div></div>
+  <div class="ghead">Notes</div>
+  <div class="group"><div class="li" style="color:var(--ink);font-size:13px">Likes pastel colors; daughter's birthday in May</div></div>
+  <div class="ghead">Marketing</div>
+  <div class="group"><div class="li" style="font-size:13px">Announcements by email<span class="sw off"><i></i></span></div></div>
+  <div class="ghead">Active orders (1)</div>
+  <div class="group"><div class="li" style="font-size:12.5px"><div><b>#1043 · Cupcakes</b><div class="sub" style="font-size:11px">Mon, Dec 14</div></div><span style="margin-left:auto" class="st s-req">Requested</span></div></div>
+  <div class="ghead">Past orders (1)</div>
+  <div class="group"><div class="li" style="font-size:12.5px"><div><b>#1029 · Custom celebration cake</b><div class="sub" style="font-size:11px">Sat, Dec 5</div></div><span style="margin-left:auto" class="st s-pic">Picked up</span></div></div>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab on"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+<!-- C3 New order suggestions -->
+<figure><figcaption>New order: suggestions <span>While typing name, phone or email</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span>Cancel</span><b>New order</b><span style="font-weight:600;opacity:.4">Send</span></div>
+  <div class="ghead">Customer</div>
+  <div class="group">
+    <div class="li"><span class="typing">Mar</span></div>
+    <div class="sugg"><div class="av">ML</div><div class="rt"><b><span><span class="hl">Mar</span>ia Lopez</span></b><small>(469) 555-0142 · maria.lopez@example.com</small></div><span style="font-size:11px;color:var(--muted)">2 orders</span></div>
+    <div class="sugg"><div class="av">MC</div><div class="rt"><b><span><span class="hl">Mar</span>cus Chen</span></b><small>(214) 555-0163 · marcus.c@example.com</small></div><span style="font-size:11px;color:var(--muted)">1 order</span></div>
+    <div class="li">Mobile number</div>
+    <div class="li">Email</div>
+  </div>
+  <p class="gfoot">Start typing a name, phone or email to find an existing customer.</p>
+  <div class="ghead">What they ordered</div>
+  <div class="group"><div class="li">Product<span class="val">Custom cake ⌃</span></div><div class="li">Details (size, flavor, design)</div><div class="li">Quantity: 1<span class="val">－ ＋</span></div></div>
+  <div class="info">ℹ︎ Suggestions also appear after 3 digits of a phone number or 2 letters of an email.</div>
+</div></div></figure>
+
+<!-- C4 New order linked -->
+<figure><figcaption>New order: existing customer <span>Fills in the rest, reuses the record</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="sheetbar"><span>Cancel</span><b>New order</b><span style="font-weight:600">Send</span></div>
+  <div class="ghead">Customer</div>
+  <div class="group">
+    <div class="li" style="color:var(--ink)">Priya Shah</div>
+    <div class="li" style="color:var(--ink)">(972) 555-0119</div>
+    <div class="li" style="color:var(--ink)">priya.shah@example.com</div>
+    <div style="padding:9px 12px">
+      <div style="display:flex;align-items:center"><span style="color:var(--success);font-weight:600;font-size:13px">✓ Existing customer</span><span style="margin-left:auto;color:var(--accent);font-size:13px">Not them?</span></div>
+      <div class="sub" style="font-size:11px;margin-top:2px">2 past orders</div>
+      <div class="warn" style="margin-top:5px">⚠ Allergies on file: Tree nuts</div>
+      <div class="sub" style="font-size:11px;margin-top:3px">🗒 Likes pastel colors; daughter's birthday in May</div>
+    </div>
+  </div>
+  <p class="gfoot">This order is added to Priya's customer record. Any changes to name, phone or email update their record.</p>
+  <div class="ghead">Extras</div>
+  <div class="group"><div class="li">Inscription</div><div class="li" style="color:var(--ink)">Tree nuts <span class="val" style="font-size:11px">from customer record</span></div><div class="li">Notes</div></div>
+</div></div></figure>
+
+<!-- C5 Orders search all -->
+<figure><figcaption>Orders: search all <span>Every order when searching, incl. email</span></figcaption>
+<div class="phone"><div class="status"><span>9:41</span><span>▂▄▆ ▭</span></div>
+<div class="body">
+  <div class="navrow"><span>⊜</span><span></span><span style="font-size:17px">👥&nbsp;&nbsp;<span style="font-size:20px">＋</span></span></div>
+  <div class="large" style="margin-top:0">Orders</div>
+  <div class="search" style="color:var(--ink)">🔍 <span class="typing">maria.lopez@</span></div>
+  <div style="font-size:11.5px;color:var(--muted);margin:-2px 2px 10px">🔍 Searching all orders, newest first</div>
+  <div class="ghead">Customers</div>
+  <div class="group" style="padding:0 12px"><div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez</b><small>(469) 555-0142</small><div style="display:flex;gap:5px;margin-top:3px"><span class="pill">🛍 2 orders</span></div></div><span style="color:#C4C4C7">›</span></div></div>
+  <div class="ghead">2 orders · all dates</div>
+  <div class="group" style="padding:0 12px">
+    <div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez</b><small>Custom celebration cake</small><small>🚗 Thu, Dec 10, 12:00 PM</small></div><div class="rr"><span class="st s-boo">Booked</span>#1036</div></div>
+    <div class="row"><div class="av">ML</div><div class="rt"><b>Maria Lopez</b><small>Cupcakes</small><small>🛍 Sat, Dec 5, 3:00 PM</small></div><div class="rr"><span class="st s-pro">In production</span>#1031</div></div>
+  </div>
+  <p class="gfoot" style="margin-top:0">The Active / Next 7 days / Completed tabs are hidden while searching, so past and picked-up orders show too. Product and status filters still apply.</p>
+</div>
+<div class="tabbar"><div class="tab"><i>⌂</i>Today</div><div class="tab"><i>▭</i>Requests<span class="badge">2</span></div><div class="tab on"><i>☰</i>Orders</div><div class="tab"><i>▦</i>Calendar</div><div class="tab"><i>⚙</i>Settings</div></div>
+</div></figure>
+
+</div>
+</body>
+</html>

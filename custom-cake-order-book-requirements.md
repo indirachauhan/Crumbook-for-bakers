@@ -184,13 +184,16 @@ Cancellation can happen at any stage after booking; the baker's deposit policy d
 | B-35 | Printable product labels for cottage-food rules: bakery name, ingredients, allergens and the state-required statement, from text the baker enters per product | S |
 | B-36 | Announcements to opted-in customers (e.g. "Holiday dates are open"): sent by email in the MVP; once the customer app launches in Phase 3, app users get them in the app with a push alert. No text-message announcements | M |
 | B-37 | Calendar sync: subscribe to orders in Apple or Google Calendar | S |
-| B-38 | Search and filter orders by customer, date, status or product. The All orders list is sorted newest first. Each order card shows a Pickup or Delivery label, and its payment: the deposited and due amounts with the order status, or “Fully paid” when nothing is due | M |
+| B-38 | Search and filter orders by customer, date, status or product. The All orders list is sorted newest first. Each order card shows a Pickup or Delivery label, and its payment: the deposited and due amounts with the order status, or “Fully paid” when nothing is due. The payment line appears on every order that’s Booked or later and has a price: “Due $X” and “Deposited $Y” (stacked on two lines when the row is narrow) or “✓ Fully paid”; requests, quotes, declined and cancelled orders show no payment line. Order rows in every list (Orders, Today, Requests, Calendar) show no customer initials circle, so the name and details use the full width | M |
 | B-39 | Text customer: one tap opens the baker’s texting app (Messages, WhatsApp, Google Voice or any other texting app on the phone; the default is set in Settings and can be changed each time) with the customer's number and a ready-made message (order link, ready for pickup, balance reminder or blank); the baker reviews and sends from their own phone and plan; logged on the order | M |
 | B-40 | Guided setup for a new baker after first sign-in: bakery details, products and prices, pickup times and capacity, deposits and policies, sales tax / delivery / tips / time zone, payment methods, customer reminders, social links, then the shop link and QR code (see New baker setup) | M |
 | B-41 | "Finish setting up" checklist on the dashboard until done: logo, pickup address, connect Stripe, social links, share shop link; each item opens the right screen | M |
-| B-42 | Today home screen layout, top to bottom: a header with the bakery logo, bakery name, city and plan badge (Free plan or Pro); one row of four compact tiles, each with an icon and short label above the amount: Paid (this month), Due (balances outstanding), Deposits (held) and Requests (new), where the Due and Deposits tiles open the Unpaid orders page (B-44); three compact quick-action buttons, each with its icon beside the label: New order, Share shop and Announce; then the "Finish setting up" checklist (B-41) while incomplete, today's pickups and deliveries, and other order groups. Tiles shrink long amounts to fit on one line, and screen readers read each tile's full name and value. | M |
+| B-42 | Today home screen layout, top to bottom: a header with the bakery logo, bakery name, city and plan badge (Free plan or Pro); one row of four compact tiles, each with an icon and short label above the amount: Paid (this month), Due (balances outstanding), Deposits (held) and Requests (new), where the Due and Deposits tiles open the Not fully paid page (B-44); three compact quick-action buttons, each with its icon beside the label: New order, Share shop and Announce; then the "Finish setting up" checklist (B-41) while incomplete, today's pickups and deliveries, and other order groups. Tiles shrink long amounts to fit on one line, and screen readers read each tile's full name and value. | M |
 | B-43 | Baker reminder notifications: a push notification 3 days and 1 day before each order’s due date, each turned on or off in Settings | M |
-| B-44 | Unpaid orders page, opened from the Due or Deposits tile on Today: every order not fully paid, as cards showing the order number, customer, status, deposited amount and due amount, with totals at the top; tapping a card opens the order | M |
+| B-44 | Not fully paid page, opened from the Due or Deposits tile on Today: every order that still owes money (status Booked or later, still active, balance above zero), soonest pickup or delivery first. A summary card at the top shows total deposited and total due. Each order tile shows the order number and customer, pickup or delivery date and time, Deposited (everything paid so far: refunds subtracted, tips not counted), Due (the remaining balance) and the status badge; tapping a tile opens the order. With nothing owed, the page says “All paid up”. Deposited + Due always equals the order total; the Deposits tile on Today still adds up only payments marked as a deposit, so its total can differ from this page’s | M |
+| B-45 | Free plan limit: 10 new orders per calendar month in the bakery’s time zone, counting orders the baker enters and requests sent from the shop link; declined and cancelled orders still count. The server is the authority (a database trigger refuses the 11th order) and the app checks the same limit first. The count is stored on the server, so reinstalling or offloading the app doesn’t reset it. New order shows “N free orders left this month” with See Pro when 3 or fewer are left; at the limit it says the month’s free orders are used up, offers Upgrade to Pro and disables Save/Send. If the server refuses an order the app already accepted (e.g. requests that arrived while offline), that order is set aside so everything else keeps saving, the baker sees an alert naming it with See Pro, and after upgrading it’s added back and saved automatically (set-aside orders are kept only until the app is closed) | M |
+| B-46 | Crumbook Pro purchase: monthly ($12.99) or yearly ($119) through Apple StoreKit 2, with prices shown from the App Store in the baker’s local currency. Each purchase is tied to the bakery, so one subscription can’t unlock more than one bakery. The app-store Edge Function checks Apple’s signature and records Pro in the server-only bakery\_plans table; renewals, expiries and refunds arrive through App Store Server Notifications v2, so Pro ends on the server even if the app isn’t opened. Restore purchases links an active subscription on the baker’s Apple Account to the bakery. The app reads Pro status from the server when the bakery loads and on every refresh, so it survives restarts, reinstalls and sign-out; a purchase the app couldn’t confirm (offline, or closed first) is confirmed the next time the bakery loads. Testing uses a Sandbox account or TestFlight; Xcode StoreKit configuration purchases can’t be confirmed by the server | M |
+| B-47 | Delete order (Pro only): on Pro, the order’s ⋯ menu has Delete order, with a confirmation that it permanently removes the order with its payments, messages, photos and history, can’t be undone, and doesn’t notify the customer. On the free plan the menu shows “Delete order · Pro” with a lock; tapping it explains why and offers See Pro, Cancel order instead (while the order is in progress) and Not now. The server refuses order deletes for bakeries without active Pro, from the app or the API (deleting a whole bakery and admin work with the service key or SQL Editor are still allowed). If the server refuses a delete, the order is put back on the phone. The Requests tab has no Delete option | M |
 
 ### New baker setup (B-40)
 
@@ -241,6 +244,7 @@ After setup, the dashboard shows a "Finish setting up" checklist (B-41) until ev
 | C-24 | Edit my details: name and mobile, saved at every bakery the customer uses (editable after their first order), and sign-in email. A new email is confirmed with a code sent to it; with secure email change on, the current email confirms too. Until then they keep signing in with the old email | M |
 | C-25 | Delete my account, after a confirmation step: signs the customer out and removes their email and phone from every bakery; bakers keep the name, orders and payments for their records | M |
 | C-26 | Pay the baker directly: choose Zelle, Venmo, Cash App, PayPal or cash (whichever the baker accepts), copy the baker's handle, add an optional note, then tap "I've sent $X" or plan a cash handover. The order shows "waiting for the baker to confirm" until the baker records the payment in the app, which books the order and sends the receipt. Card payments through Stripe follow once connected | M |
+| C-27 | When the bakery has used its free plan’s orders for the month (B-45), sending a request shows “This bakery isn’t taking new orders this month. Please contact them directly.” The shop page doesn’t warn ahead of time in the MVP | M |
 
 ### Shared business rules
 
@@ -264,7 +268,7 @@ After setup, the dashboard shows a "Finish setting up" checklist (B-41) until ev
 | OptionGroup / Option | group (size, flavor, filling, frosting, coating, add-on), option name, price delta, required, max picks | belongs to Product |
 | Availability | date, slot start/end, slot limit, capacity per product type, blocked flag | belongs to Baker |
 | Customer | name, phone, email, notes, allergies | has Orders |
-| Order | number, status, event date, pickup slot, servings, inscription, allergies, fulfillment (pickup or delivery), delivery address, delivery fee, tip, total, deposit due, balance due, quote expiry | has OrderItems, DesignBoard, Payments, Messages, Events |
+| Order | number, status, event date, pickup slot, servings, inscription, allergies, fulfillment (pickup or delivery), delivery address, delivery fee, tip, total, deposit due, balance due, quote expiry, created at (set by the server, so it can’t be backdated; counts toward the free plan’s monthly limit) | has OrderItems, DesignBoard, Payments, Messages, Events |
 | OrderItem | product, chosen options, quantity, line price | belongs to Order |
 | DesignBoard / DesignAsset | asset type (inspiration, sketch, final), image, notes, version, approved at, approved by | belongs to Order |
 | Payment | kind (deposit, balance, tip, refund), method (card, Apple Pay, cash, Zelle, Venmo, PayPal, Cash App), amount, status, Stripe id | belongs to Order |
@@ -272,7 +276,7 @@ After setup, the dashboard shows a "Finish setting up" checklist (B-41) until ev
 | OrderEvent | type (status change, change request, approval, payment), actor, timestamp, before/after | belongs to Order (audit log) |
 | User (login) | id, phone, email, role (baker, customer), created at, last login | one Baker profile or one Customer profile; managed by Supabase Auth |
 | SavedBakery | customer, baker, added at (when the customer opened that baker's link) | links Customer to Baker; lets one customer account see orders from several bakeries (on the web now, in the app from Phase 3) |
-| Subscription | plan (free, pro monthly, pro yearly), source (Apple, Stripe web), status (trial, active, cancelled, expired), started at, renews at, RevenueCat or Stripe id | belongs to Baker |
+| Subscription | plan (free, pro monthly, pro yearly), source (Apple, Stripe web), status (active, expired, refunded), product id, Apple original transaction id, expires at; stored in the server-only bakery\_plans table, which the baker can read but not change, and updated by the app-store Edge Function and App Store Server Notifications; one subscription unlocks one bakery | belongs to Baker |
 | ReferralCode | code (e.g. MARIA10), share link, active flag | one per Baker |
 | Referral | referrer baker, referred baker, code used, signed up at, status (signed up, paid first month, rewarded, void), reward type (free month), reward route (Apple offer code, Stripe credit, RevenueCat grant), rewarded at | links two Bakers; reward only after the referred baker's first paid month |
 | PaymentMethodSetting | method (card via Stripe, Zelle, Venmo, PayPal, Cash App, cash), handle or instructions shown on quotes, enabled flag | belongs to Baker; offline payments are confirmed by the baker |
@@ -293,7 +297,7 @@ After setup, the dashboard shows a "Finish setting up" checklist (B-41) until ev
 
 ## Non-functional requirements
 
-- **Platforms:** baker app on iOS 17+ (iPhone and iPad) plus a responsive web dashboard; customers use a mobile web page with no install for every task in the MVP; a native customer app follows in Phase 3.
+- **Platforms:** baker app on iOS 17+ (iPhone and iPad; on iPad it runs in every orientation with the iPhone layout, with no side-by-side list and order view in the MVP) plus a responsive web dashboard; customers use a mobile web page with no install for every task in the MVP; a native customer app follows in Phase 3.
 - **Performance:** customer order page loads in under 2 seconds on 4G; photo upload of 10 images under 30 seconds with compression to about 2 MB each.
 - **Reliability:** 99.5% uptime; offline read of the baker's calendar and today's orders; queued actions sync when back online.
 - **Security and privacy:** card data handled only by Stripe (PCI SAQ-A); customer order links use unguessable tokens plus an email code; bakers' home address hidden until booking; data encrypted at rest; account and data deletion on request.
@@ -333,7 +337,7 @@ The MVP runs on a small set of hosted services, most with free tiers until launc
 | Customer web page and baker web dashboard | Vite + React + TypeScript on Firebase Hosting (crumbook.app), using the same Supabase project as the iOS app | Customers order from a link with no install |
 | Database, auth, file storage | Supabase (Postgres, phone/email login, storage for design photos) | Free tier to build; Pro $25 / month at launch |
 | Payments | Stripe Connect (Express or Standard accounts) | Bakers are paid straight to their own bank; US dollars for MVP, multi-currency ready for later |
-| Baker subscription billing | RevenueCat + Apple in-app purchase, or web checkout via Stripe Billing | See the Apple rule below |
+| Baker subscription billing | Apple in-app purchase with StoreKit 2 (app.crumbook.baker.pro.monthly and app.crumbook.baker.pro.yearly, one subscription group), verified by the Supabase Edge Function app-store; web checkout via Stripe Billing can come later | See the Apple rule below |
 | SMS | Not in MVP: bakers text from their own phone (iOS Messages); add Twilio or Telnyx with US 10DLC registration later if needed | Login codes and reminders go by email in the MVP |
 | Email | Resend (or Postmark / SendGrid) with SPF, DKIM and DMARC on the domain | Quotes, receipts, reminders |
 | Push notifications | Apple Push Notification service via Expo or Firebase | Free; main channel for app users |
@@ -350,7 +354,7 @@ The MVP runs on a small set of hosted services, most with free tiers until launc
 - Currency conversion fees (1–2%) only apply once non-US markets are added.
 - Tips and delivery fees flow through the same order payment to the baker.
 
-**Apple rule to design around:** customers paying bakers for cakes is a physical-goods payment and goes through Stripe. Bakers paying us for the Pro subscription inside the iOS app is a digital service, which Apple generally requires to go through in-app purchase (15–30% commission). Options: in-app purchase via RevenueCat, or sell the subscription on the website. Decide before designing sign-up and upgrade screens.
+**Apple rule to design around:** customers paying bakers for cakes is a physical-goods payment and goes through Stripe. Bakers paying us for the Pro subscription inside the iOS app is a digital service, which Apple generally requires to go through in-app purchase (15–30% commission). Decided: Pro is sold through Apple in-app purchase with StoreKit 2 (B-46). Setup: create both subscriptions in App Store Connect in one subscription group; run the migrations 20261221000000\_free\_plan\_limit.sql then 20261221000001\_pro\_only\_order\_deletes.sql; deploy the app-store function with --no-verify-jwt; set its secrets APP\_BUNDLE\_ID and APP\_APPLE\_ID (until APP\_APPLE\_ID is set, only Sandbox and TestFlight purchases are accepted); point App Store Server Notifications (version 2, Production and Sandbox) at the function’s URL. Full steps are in supabase/functions/app-store/README.md.
 
 ### SMS detail (for later; not used in the MVP)
 
@@ -386,11 +390,11 @@ Flat subscription for bakers, no platform cut on orders; the baker pays standard
 
 | Plan | Price (proposed) | Includes |
 | --- | --- | --- |
-| Free | $0 | Up to 5 orders a month, order link, calendar, offline payment logging |
-| Pro | $12.99 / month or $119 / year | Unlimited orders, online deposits and balances, design board, reminders, capacity rules, export |
+| Free | $0 | 10 new orders per calendar month (B-45), order link, calendar, offline payment logging |
+| Pro | $12.99 / month or $119 / year (“2 months free”) | Unlimited orders, deleting orders, online deposits and balances, design board and sign-off, automatic reminders, capacity rules |
 | Studio (phase 2) | $24.99 / month | Staff seats, prep lists, sales reports, custom domain |
 
-This sits between MyCustomBakes ($10) and Bakesy Premium ($17.99) and avoids Hotplate-style per-order fees on high-ticket cakes. Customers never pay to use it.
+This sits between MyCustomBakes ($10) and Bakesy Premium ($17.99) and avoids Hotplate-style per-order fees on high-ticket cakes. Customers never pay to use it. Today only unlimited orders and deleting orders are limited to Pro; the other Pro features on the paywall also work on the free plan.
 
 Subscriptions bought inside the iOS app go through Apple in-app purchase (see Tech stack and setup); the same plans can also be sold on the website.
 
@@ -422,7 +426,7 @@ Subscriptions bought inside the iOS app go through Apple in-app purchase (see Te
 | Disputes over deposits and designs | Signed-off design, accepted terms and the change log are the shared record both sides see |
 | Stripe onboarding friction for hobby bakers | Offline payment logging works from day one; Stripe is optional until the baker wants online deposits |
 | Bakesy adds a customer app | Win on the design board, capacity rules and multi-product orders; ship fast on the customer page |
-| Apple requires in-app purchase for the Pro subscription bought in the iOS app | Use RevenueCat for in-app purchase and price for the commission, or sell the subscription on the website; decide before designing upgrade screens |
+| Apple requires in-app purchase for the Pro subscription bought in the iOS app | Decided: StoreKit 2 in-app purchase, priced with the commission in mind (B-46); a web checkout can be added later |
 | Customers miss reminder emails | Baker can text any customer from their own phone in one tap (B-39); add automated texts through Twilio in a later phase if pilots need them |
 
 ## Decisions

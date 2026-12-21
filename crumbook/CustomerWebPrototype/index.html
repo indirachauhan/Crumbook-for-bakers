@@ -674,7 +674,14 @@
         <button class="btn primary" style="margin-top:8px" data-go="design">Review the design</button>
       </div>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center"><div class="h" style="margin:0">Your order</div><button class="lnk" style="text-decoration:none;font-size:13.5px" data-go="changes">Update</button></div>
+        <div class="h">Delivery</div>
+        <div class="row"><span>When</span><span>Thu, Dec 10 · 12:00 PM</span></div>
+        <div class="row"><span>Where</span><span>1450 Frontier Pkwy, Prosper</span></div>
+        <p class="sub" style="font-size:12.5px;margin-top:4px">Delivery notes from Cake Flavors by Indira: someone must be home to receive the cake.</p>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn secondary" style="font-size:13px;padding:9px">Add to Apple Calendar</button><button class="btn secondary" style="font-size:13px;padding:9px;margin-top:0">Add to Google</button></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h">Your order</div></div>
         <div class="row"><span>Custom celebration cake</span><span>× 1, 8″ two-tier, Chocolate fudge</span></div>
         <div class="row"><span>Guests</span><span>30</span></div>
         <div class="row"><span>Inscription</span><span>“Happy 40th, Sam!”</span></div>
@@ -682,13 +689,6 @@
         <div class="row"><span>What is the occasion?</span><span>Birthday</span></div>
         <div class="row"><span>Your contact</span><span>Dan Whitaker · (214) 555-0187</span></div>
         <button class="lnk" style="text-decoration:none;font-size:13.5px;margin-top:6px" data-go="design">Design and photos (3) ›</button>
-      </div>
-      <div class="card">
-        <div class="h">Delivery</div>
-        <div class="row"><span>When</span><span>Thu, Dec 10 · 12:00 PM</span></div>
-        <div class="row"><span>Where</span><span>1450 Frontier Pkwy, Prosper</span></div>
-        <p class="sub" style="font-size:12.5px;margin-top:4px">Delivery notes from Cake Flavors by Indira: someone must be home to receive the cake.</p>
-        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn secondary" style="font-size:13px;padding:9px">Add to Apple Calendar</button><button class="btn secondary" style="font-size:13px;padding:9px;margin-top:0">Add to Google</button></div>
       </div>
       <div class="card">
         <div class="h">Payments</div>
@@ -752,26 +752,15 @@
       <div class="title">Pay balance</div>
       <div class="card" style="margin-top:14px">
         <div class="row"><span>Balance</span><span>$172.50</span></div>
-        <div class="row" id="partnowrow" style="display:none"><span>Paying now</span><span id="partnow">$100.00</span></div>
         <div class="row"><span>Tip</span><span id="tipamt">$25.88</span></div>
         <div class="divider"></div>
         <div class="row total"><span>Total today</span><span id="paytotal">$198.38</span></div>
-        <div class="row" id="leftrow" style="display:none"><span>Left to pay at delivery</span><span id="leftamt">$72.50</span></div>
       </div>
       <div class="card">
         <div class="h">Add a tip? <span class="meta" style="font-weight:400">Optional · 100% goes to Cake Flavors by Indira</span></div>
         <div class="chips" data-single>
           <div class="chip tip" data-tip="0">No tip</div><div class="chip tip" data-tip="10">10%</div><div class="chip tip on" data-tip="15">15%</div><div class="chip tip" data-tip="20">20%</div><div class="chip tip">Other</div>
         </div>
-      </div>
-      <div class="card">
-        <div class="h">How much are you paying now?</div>
-        <div id="partbox" style="display:none">
-          <label class="field" for="partin" style="margin-top:0">Amount to pay now</label>
-          <input type="number" id="partin" min="1" max="172.49" step="0.01" value="100.00" inputmode="decimal">
-          <p class="sub" id="partmsg" style="font-size:12.5px;margin-top:6px;margin-bottom:12px">You'll pay the remaining $72.50 at delivery on Thu, Dec 10. Cake Flavors by Indira will see this on your order.</p>
-        </div>
-        <div class="seg" id="payamt"><button class="on">Full balance</button><button>Part now, rest at delivery</button></div>
       </div>
       <div class="card">
         <div class="h">How to pay</div>
@@ -783,8 +772,7 @@
         <p class="sub" style="font-size:12.5px">Send the total to the Zelle account above and include “Order 1036” in the payment note.</p>
         <div style="margin-top:12px"><button class="btn primary" data-go="order">I've sent the total</button></div>
       </div>
-      <button class="btn ghost">Pay it all at delivery instead</button>
-      <p class="footer-note">With Part now chosen, the amount must be more than $0 and less than the balance. The tip is worked out on the full balance. For pickup orders the wording says “at pickup”. The order's Payments card then shows “$72.50 to pay at delivery” instead of a due date.</p>
+      <button class="btn ghost">Pay at delivery instead</button>
       <p class="footer-note">You pay Cake Flavors by Indira directly. Card payments aren't available on Crumbook yet.</p>
     </section>
 
@@ -843,7 +831,11 @@
       const group=chip.parentElement;
       if(group.hasAttribute('data-single')) group.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
       chip.classList.add('on');
-      if(chip.dataset.tip!==undefined){ tipPct=Number(chip.dataset.tip); payTotals(); }
+      if(chip.dataset.tip!==undefined){
+        const bal=172.50, tip=bal*Number(chip.dataset.tip)/100;
+        document.getElementById('tipamt').textContent='$'+tip.toFixed(2);
+        document.getElementById('paytotal').textContent='$'+(bal+tip).toFixed(2);
+      }
     }
     const seg=e.target.closest('.seg button');
     if(seg){
@@ -854,31 +846,9 @@
         document.getElementById('paycard').style.display=card?'block':'none';
         document.getElementById('payoffline').style.display=card?'none':'block';
       }
-      if(seg.parentElement.id==='payamt'){ partMode=seg.textContent.startsWith('Part'); payTotals(); }
     }
   });
   mnav.addEventListener('change',()=>go(mnav.value));
-
-  // Pay balance: full or partial, plus tip (C-09, C-17)
-  const BAL=172.50; let tipPct=15, partMode=false;
-  const money=n=>'$'+n.toFixed(2);
-  function payTotals(){
-    const tip=BAL*tipPct/100, inp=document.getElementById('partin');
-    let now=BAL, ok=true;
-    if(partMode){ now=Number(inp.value)||0; ok=now>0&&now<BAL; }
-    document.getElementById('partbox').style.display=partMode?'block':'none';
-    document.getElementById('partnowrow').style.display=partMode?'flex':'none';
-    document.getElementById('leftrow').style.display=partMode?'flex':'none';
-    document.getElementById('tipamt').textContent=money(tip);
-    document.getElementById('partnow').textContent=ok?money(now):'—';
-    document.getElementById('leftamt').textContent=ok?money(BAL-now):'—';
-    document.getElementById('paytotal').textContent=ok?money(now+tip):'—';
-    document.getElementById('partmsg').textContent=ok
-      ? "You'll pay the remaining "+money(BAL-now)+" at delivery on Thu, Dec 10. Cake Flavors by Indira will see this on your order."
-      : 'Enter an amount between $0.01 and '+money(BAL-0.01)+'. To pay it all, choose Full balance.';
-    document.getElementById('partmsg').style.color=ok?'':'#B3261E';
-  }
-  document.getElementById('partin').addEventListener('input',payTotals);
 
   // Servings guide (C-20)
   const guests=document.getElementById('guests'), suggest=document.getElementById('suggest');

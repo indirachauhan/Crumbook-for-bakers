@@ -163,18 +163,31 @@ struct BakerSetupView: View {
 
         case .bakery:
             header("Your bakery", "This is what customers see on your shop page.")
-            HStack(spacing: 14) {
-                PhotoTile(data: store.bakery.logoData, hue: 0.9, symbol: "birthday.cake").frame(width: 72, height: 72)
-                VStack(spacing: 8) {
+            // Live preview of the shop page header, then the two pickers that change it.
+            VStack(alignment: .leading, spacing: 12) {
+                ShopCoverHeader(coverData: store.bakery.coverData,
+                                logoData: store.bakery.logoData,
+                                brandColor: store.bakery.brandColor,
+                                coverHeight: 130,
+                                logoSize: 68,
+                                coverCornerRadius: 14)
+                HStack(spacing: 10) {
                     PhotosPicker(selection: $logoItem, matching: .images) {
-                        Label(store.bakery.logoData == nil ? "Add logo" : "Change logo", systemImage: "photo")
+                        Label(store.bakery.logoData == nil ? "Add logo" : "Change logo", systemImage: "person.crop.square")
+                            .lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .buttonStyle(SecondaryButtonStyle())
                     PhotosPicker(selection: $coverItem, matching: .images) {
                         Label(store.bakery.coverData == nil ? "Add cover photo" : "Change cover", systemImage: "photo.on.rectangle")
+                            .lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .buttonStyle(SecondaryButtonStyle())
                 }
+                Text(store.bakery.coverData == nil
+                     ? "No cover photo yet, so customers see your brand color."
+                     : "Customers see this at the top of your shop page.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
             formCard {
                 ColorPicker("Brand color", selection: $store.bakery.brandColor, supportsOpacity: false)

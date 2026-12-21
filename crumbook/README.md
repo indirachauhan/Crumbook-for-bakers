@@ -85,11 +85,14 @@ Crumbook/Crumbook/
 | B-29 | Quote viewed alert | Order rows (eye icon), order summary, Today › "Quotes viewed" |
 | B-30 | Terms with signature | Settings › Policies and terms; order Terms card |
 | B-36 | Announcements (email) | Today › Announce; Settings › Announcements |
-| B-38 | Order search and filters | Orders tab (search + filter menu) |
+| B-38 | Order search and filters; newest first, Pickup/Delivery label, deposited and due (or Fully paid) on each card | Orders tab (search + filter menu) |
 | B-40 | Guided setup for new bakers: 8 steps covering every bakery setting (bakery and branding, products, pickup and capacity, policies, tax/delivery/tips, payments, reminders, social links) | `Onboarding/BakerSetupView.swift` (shown after sign-in when "I'm new" is on); every setting is also editable in Settings |
 | B-41 | Finish-setting-up checklist | Today dashboard card |
-| B-42 | Today home screen: header (logo, name, city, plan), one row of four compact tiles (Paid, Due, Deposits, Requests), three compact quick actions | `Home/DashboardView.swift` |
-| B-39 | Text customer from the baker's own phone | Order › Text button and ⋯ menu; Request › message button; after New order (`TextCustomerView.swift`) |
+| B-42 | Today home screen: header (logo, name, city, plan), one row of four compact tiles (Paid, Due, Deposits, Requests), three compact quick actions; Due and Deposits open Unpaid orders | `Home/DashboardView.swift` |
+| B-43 | Order due reminders for the baker, 3 days and 1 day before | Settings › Order due reminders |
+| B-44 | Unpaid orders page with totals; tap an order to open it | Today › Due or Deposits tile |
+| B-02, B-11–13, B-15 | Add/remove products; Edit button with Save and Save & Send; message channel defaults to the last used; Record payment above Mark picked up/delivered; editable delivery fee, Send by Message or Email, quick inquiry (Initiated) | Previews › iOS app updates |
+| B-39 | Text customer from the baker's own phone, in the texting app they choose (default in Settings › Texting app) | Order › Text button and ⋯ menu; Request › message button; after New order (`TextCustomerView.swift`) |
 | — | Basic sales summary | Today dashboard metrics |
 | — | Pro subscription | Settings › Crumbook Pro (`PaywallView`) |
 | New (spec pending) | Customers screen with search; each customer shows all orders, allergies, notes and marketing opt-in | Orders › 👥 (`Customers/CustomersView.swift`) |

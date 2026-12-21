@@ -176,22 +176,9 @@ struct BrandingView: View {
 
     private var shopPreview: some View {
         VStack(alignment: .leading, spacing: 0) {
-            ZStack(alignment: .bottomLeading) {
-                Group {
-                    if let data = store.bakery.coverData, let image = UIImage(data: data) {
-                        Image(uiImage: image).resizable().scaledToFill()
-                    } else {
-                        LinearGradient(colors: [store.bakery.brandColor.opacity(0.85), store.bakery.brandColor.opacity(0.55)],
-                                       startPoint: .topLeading, endPoint: .bottomTrailing)
-                    }
-                }
-                .frame(height: 120)
-                .clipped()
-                PhotoTile(data: store.bakery.logoData, hue: 0.9, symbol: "birthday.cake")
-                    .frame(width: 64, height: 64)
-                    .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.white, lineWidth: 3))
-                    .offset(x: 16, y: 32)
-            }
+            ShopCoverHeader(coverData: store.bakery.coverData,
+                            logoData: store.bakery.logoData,
+                            brandColor: store.bakery.brandColor)
             VStack(alignment: .leading, spacing: 4) {
                 Text(store.bakery.name).font(.headline)
                 Text(store.bakery.bio).font(.caption).foregroundStyle(.secondary)
@@ -204,7 +191,7 @@ struct BrandingView: View {
                     .padding(.top, 6)
             }
             .padding(.horizontal, 16)
-            .padding(.top, 40)
+            .padding(.top, 8)
             .padding(.bottom, 16)
         }
         .background(Theme.card)

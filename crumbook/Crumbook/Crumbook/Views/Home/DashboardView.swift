@@ -80,20 +80,37 @@ struct DashboardView: View {
         }
     }
 
+    /// Shop banner, as on the shop page: cover photo (or brand-color gradient) with the logo
+    /// overlapping its bottom edge; bakery name and city beside the logo; plan badge on the banner.
     private var header: some View {
-        HStack(alignment: .top, spacing: 14) {
-            PhotoTile(data: store.bakery.logoData, hue: 0.9, symbol: "birthday.cake")
-                .frame(width: 60, height: 60)
-                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(store.bakery.name).font(.title2.weight(.bold)).lineLimit(1).minimumScaleFactor(0.75)
-                Text(store.bakery.city).font(.title3).foregroundStyle(.secondary).lineLimit(1)
+        let logoSize: CGFloat = 64
+        return VStack(alignment: .leading, spacing: 0) {
+            ShopCoverHeader(coverData: store.bakery.coverData,
+                            logoData: store.bakery.logoData,
+                            brandColor: store.bakery.brandColor,
+                            coverHeight: 112,
+                            logoSize: logoSize,
+                            coverCornerRadius: Theme.corner)
+                .overlay(alignment: .topTrailing) { planBadge.padding(10) }
+            VStack(alignment: .leading, spacing: 1) {
+                Text(store.bakery.name).font(.title3.weight(.bold)).lineLimit(1).minimumScaleFactor(0.75)
+                Text(store.bakery.city).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
             }
-            Spacer(minLength: 8)
-            Pill(text: store.isPro ? "Pro" : "Free plan", symbol: store.isPro ? "star.fill" : nil,
-                 tint: store.isPro ? Theme.accent : Theme.neutral)
-                .padding(.top, 4)
+            // Sits beside the half of the logo that hangs below the banner.
+            .padding(.leading, 16 + logoSize + 12)
+            .padding(.top, -(logoSize / 2) + 4)
         }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var planBadge: some View {
+        Label(store.isPro ? "Pro" : "Free plan", systemImage: store.isPro ? "star.fill" : "leaf")
+            .labelStyle(.titleAndIcon)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(.regularMaterial, in: Capsule())
     }
 
     /// B-41: finish-setting-up checklist, shown until every item is done.

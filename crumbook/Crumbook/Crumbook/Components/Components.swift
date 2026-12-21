@@ -152,6 +152,53 @@ struct PhotoTile: View {
     }
 }
 
+/// The top of the shop page: the cover photo, or a brand-color gradient when there isn't one,
+/// with the logo overlapping its bottom-left edge. Used by the shop preview in Settings and by
+/// the "Your bakery" setup step, so both match what customers see.
+struct ShopCoverHeader: View {
+    var coverData: Data?
+    var logoData: Data?
+    var brandColor: Color
+    var coverHeight: CGFloat = 120
+    var logoSize: CGFloat = 64
+    /// Round the cover's corners when it stands alone (setup); the Settings card clips its own.
+    var coverCornerRadius: CGFloat = 0
+
+    var body: some View {
+        ZStack(alignment: .bottomLeading) {
+            cover
+                .frame(maxWidth: .infinity)
+                .frame(height: coverHeight)
+                .clipShape(RoundedRectangle(cornerRadius: coverCornerRadius, style: .continuous))
+            PhotoTile(data: logoData, hue: 0.9, symbol: "birthday.cake")
+                .frame(width: logoSize, height: logoSize)
+                .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(.white, lineWidth: 3))
+                .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
+                .offset(x: 16, y: logoSize / 2)
+        }
+        // Leaves room for the half of the logo that hangs below the cover.
+        .padding(.bottom, logoSize / 2)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+    }
+
+    @ViewBuilder
+    private var cover: some View {
+        if let coverData, let image = UIImage(data: coverData) {
+            Image(uiImage: image).resizable().scaledToFill()
+        } else {
+            LinearGradient(colors: [brandColor.opacity(0.85), brandColor.opacity(0.55)],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+        }
+    }
+
+    private var accessibilityText: String {
+        let cover = coverData == nil ? "no cover photo yet" : "cover photo"
+        let logo = logoData == nil ? "no logo yet" : "logo"
+        return "Shop header preview: \(cover), \(logo)"
+    }
+}
+
 // MARK: - Order lifecycle progress
 
 struct LifecycleProgress: View {
